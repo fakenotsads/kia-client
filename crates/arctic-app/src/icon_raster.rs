@@ -1,33 +1,15 @@
 // Dependency-free app icon rasterizer. Shared by the app (window icon) and
 // `build.rs` (the .exe icon) via `include!`, so it must not use crates.
 //
-// The Kia mark: a bold geometric "K" (vertical stem with two diagonal arms),
-// shaded mint at the center to blue at the edges, on a transparent
-// background. Bold enough to stay crisp at 16px.
+// The Kia mark (logo option 1, "Bold K"): a white geometric "K" with a
+// mint dot at the foot of its lower arm, on a black rounded square.
+// Simple and bold enough to stay crisp at 16px.
 
-use std::f32::consts::{PI, TAU};
-
-const INNER: [f32; 3] = [167.0, 243.0, 208.0];
-const OUTER: [f32; 3] = [37.0, 99.0, 235.0];
 /// Supersampling grid per axis (SS × SS samples per pixel).
 const SS: u32 = 4;
-
-// Arm geometry in units of the icon size, arm pointing up from the center
-// (y grows downward, so "up" is negative y).
-const KITE: [(f32, f32); 4] = [(0.0, -0.46), (0.075, -0.22), (0.0, -0.10), (-0.075, -0.22)];
-const NOTCH: [(f32, f32); 6] = [
-    (0.0, -0.36),
-    (0.10, -0.42),
-    (0.10, -0.30),
-    (0.0, -0.27),
-    (-0.10, -0.30),
-    (-0.10, -0.42),
-];
-/// Side barbs: (x0, y0, x1, y1), stroked with round caps.
-const BARBS: [(f32, f32, f32, f32); 2] = [(0.04, -0.33, 0.13, -0.38), (-0.04, -0.33, -0.13, -0.38)];
-const BARB_WIDTH: f32 = 0.05;
-const CORE_RADIUS: f32 = 0.10;
-const GRADIENT_RADIUS: f32 = 0.46;
+const BLACK: [f32; 3] = [10.0, 10.0, 11.0];
+const WHITE: [f32; 3] = [255.0, 255.0, 255.0];
+const MINT: [f32; 3] = [99.0, 230.0, 176.0];
 
 /// RGBA (unpremultiplied) icon, `size`×`size`.
 pub fn app_icon_rgba(size: u32) -> Vec<u8> {
@@ -35,63 +17,67 @@ pub fn app_icon_rgba(size: u32) -> Vec<u8> {
     let mut rgba = Vec::with_capacity((size * size * 4) as usize);
     for y in 0..size {
         for x in 0..size {
-            let mut hits = 0u32;
+            // Accumulate premultiplied color over supersamples so layer
+            // edges (square, K, dot) anti-alias against each other.
+            let mut acc = [0.0f32; 4];
             for sy in 0..SS {
                 for sx in 0..SS {
-                    // Sample position relative to the center, in icon units.
                     let u = (x as f32 + (sx as f32 + 0.5) / SS as f32) / n - 0.5;
                     let v = (y as f32 + (sy as f32 + 0.5) / SS as f32) / n - 0.5;
-                    if inside_mark(u, v) {
-                        hits += 1;
+                    if let Some(c) = sample(u, v) {
+                        acc[0] += c[0];
+                        acc[1] += c[1];
+                        acc[2] += c[2];
+                        acc[3] += 1.0;
                     }
                 }
             }
-            let coverage = hits as f32 / (SS * SS) as f32;
-            let (cx, cy) = ((x as f32 + 0.5) / n - 0.5, (y as f32 + 0.5) / n - 0.5);
-            let t = ((cx * cx + cy * cy).sqrt() / GRADIENT_RADIUS).clamp(0.0, 1.0);
-            let c = [
-                INNER[0] + (OUTER[0] - INNER[0]) * t,
-                INNER[1] + (OUTER[1] - INNER[1]) * t,
-                INNER[2] + (OUTER[2] - INNER[2]) * t,
-            ];
-            rgba.extend_from_slice(&[c[0] as u8, c[1] as u8, c[2] as u8, (coverage * 255.0) as u8]);
+            let samples = (SS * SS) as f32;
+            if acc[3] > 0.0 {
+                rgba.extend_from_slice(&[
+                    (acc[0] / acc[3]) as u8,
+                    (acc[1] / acc[3]) as u8,
+                    (acc[2] / acc[3]) as u8,
+                    (acc[3] / samples * 255.0) as u8,
+                ]);
+            } else {
+                rgba.extend_from_slice(&[0, 0, 0, 0]);
+            }
         }
     }
     rgba
 }
 
-/// Whether point (u, v) (center-relative, icon units) is inside the mark.
-fn inside_mark(u: f32, v: f32) -> bool {
-    // Bold "K": stem plus upper and lower diagonal arms, round caps.
-    const W: f32 = 0.075; // half stroke width
-    dist_to_segment(u, v, -0.22, -0.38, -0.22, 0.38) <= W
-        || dist_to_segment(u, v, 0.26, -0.38, -0.14, 0.02) <= W
-        || dist_to_segment(u, v, -0.10, -0.02, 0.28, 0.38) <= W
-}
-
-fn inside_hexagon(u: f32, v: f32, r: f32) -> bool {
-    let corners: Vec<(f32, f32)> = (0..6)
-        .map(|k| {
-            let a = k as f32 * PI / 3.0;
-            (r * a.cos(), r * a.sin())
-        })
-        .collect();
-    point_in_polygon(u, v, &corners)
-}
-
-/// Even-odd ray casting; works for concave polygons like the notch.
-fn point_in_polygon(x: f32, y: f32, poly: &[(f32, f32)]) -> bool {
-    let mut inside = false;
-    let mut j = poly.len() - 1;
-    for i in 0..poly.len() {
-        let (xi, yi) = poly[i];
-        let (xj, yj) = poly[j];
-        if (yi > y) != (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi {
-            inside = !inside;
-        }
-        j = i;
+/// Topmost layer color at center-relative point (u, v), in icon units.
+fn sample(u: f32, v: f32) -> Option<[f32; 3]> {
+    // Mint dot capping the lower arm.
+    if (u - 0.245).hypot(v - 0.285) <= 0.058 {
+        return Some(MINT);
     }
-    inside
+    if inside_k(u, v) {
+        return Some(WHITE);
+    }
+    if inside_rounded_square(u, v) {
+        return Some(BLACK);
+    }
+    None
+}
+
+/// Bold "K": stem plus upper and lower diagonal arms, round caps.
+fn inside_k(u: f32, v: f32) -> bool {
+    const W: f32 = 0.072; // half stroke width
+    dist_to_segment(u, v, -0.205, -0.30, -0.205, 0.30) <= W
+        || dist_to_segment(u, v, 0.235, -0.30, -0.125, 0.015) <= W
+        || dist_to_segment(u, v, -0.09, -0.015, 0.225, 0.275) <= W
+}
+
+/// Black rounded square filling the icon (small margin, generous corners).
+fn inside_rounded_square(u: f32, v: f32) -> bool {
+    const HALF: f32 = 0.485;
+    const R: f32 = 0.21;
+    let qx = u.abs() - (HALF - R);
+    let qy = v.abs() - (HALF - R);
+    qx.max(0.0).hypot(qy.max(0.0)) + qx.max(qy).min(0.0) <= R
 }
 
 fn dist_to_segment(px: f32, py: f32, ax: f32, ay: f32, bx: f32, by: f32) -> f32 {
