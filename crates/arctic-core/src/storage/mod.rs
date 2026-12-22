@@ -1,7 +1,7 @@
 //! On-disk layout and JSON persistence.
 //!
 //! ```text
-//! <root>                          %LOCALAPPDATA%\ArcticLauncher (default)
+//! <root>                          %LOCALAPPDATA%\KiaClient (default)
 //! ├── profiles.json               profile list + active profile
 //! ├── profiles/<id>/              everything that belongs to one profile:
 //! │   ├── settings.json             settings (no secrets)
@@ -44,7 +44,7 @@ pub const PORTABLE_MARKER: &str = "portable.txt";
 /// Also accepted: Windows Explorer hides extensions, so a file named "portable.txt" there is
 /// often really "portable.txt.txt".
 const PORTABLE_MARKERS: [&str; 2] = [PORTABLE_MARKER, "portable.txt.txt"];
-pub const DIR_NAME: &str = "ArcticLauncher";
+pub const DIR_NAME: &str = "KiaClient";
 
 /// Where the data folder is and why: `ARCTIC_DATA_DIR`, then portable mode, then the folder
 /// picked in Settings → Storage, then the OS local data dir (not roaming: game files are large).

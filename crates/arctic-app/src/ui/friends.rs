@@ -1094,7 +1094,7 @@ impl ArcticApp {
             return;
         }
         if let Ok((profile, _)) = &result {
-            // The next game start tells the Arctic Client whether to say
+            // The next game start tells the Kia Client whether to say
             // which server it's on.
             let share = profile.settings.share_online && profile.settings.share_server;
             if self.settings.share_server_with_friends != share {

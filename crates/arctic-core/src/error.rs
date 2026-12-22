@@ -22,7 +22,7 @@ pub enum Error {
     },
 
     #[error(
-        "Could not replace {path} because another program is using it. Close Minecraft and any running Java (javaw.exe) processes, or allow Arctic Launcher in your antivirus, then try again. If it keeps happening, use Repair Java runtime."
+        "Could not replace {path} because another program is using it. Close Minecraft and any running Java (javaw.exe) processes, or allow Kia Client in your antivirus, then try again. If it keeps happening, use Repair Java runtime."
     )]
     FileLocked { path: PathBuf },
 

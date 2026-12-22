@@ -203,7 +203,7 @@ pub(super) fn spawn_with_session(
         if exe == plan.java {
             "runtime java"
         } else {
-            "branded Arctic Client"
+            "branded Kia Client"
         },
         plan.high_performance_gpu
     );
@@ -665,7 +665,7 @@ pub fn terminate(pid: u32) {
 
 /// What the game's process is called on Windows and macOS.
 const CLIENT_PROCESS: &str = if cfg!(windows) {
-    "Arctic Client.exe"
+    "Kia Client.exe"
 } else {
     "arctic-client"
 };
@@ -674,7 +674,7 @@ const CLIENT_PROCESS: &str = if cfg!(windows) {
 /// "Playing Minecraft", which buries the launcher's own presence. A copy of
 /// the Java launcher under the client's name, next to the original (it finds
 /// the rest of Java from its own folder), keeps that from happening and
-/// shows "Arctic Client" in Task Manager. Falls back to `java` on any error
+/// shows "Kia Client" in Task Manager. Falls back to `java` on any error
 /// (a read-only Java folder, say).
 /// The executable the game runs as, set to the graphics card the player wants.
 /// CreateProcess refuses a command line over 32 767 characters; stay below it with room for the program.
@@ -1044,7 +1044,7 @@ fn branded_java(java: &Path) -> PathBuf {
 #[derive(Clone, Copy)]
 struct Seen<'a> {
     window: &'a AtomicBool,
-    /// The Arctic Client said the game is ready.
+    /// The Kia Client said the game is ready.
     ready: &'a AtomicBool,
 }
 
@@ -1456,7 +1456,7 @@ mod tests {
     #[test]
     fn portal_folders_are_recognized() {
         assert!(is_document_portal_path(Path::new(
-            "/run/user/1000/doc/AbC/Minecraft/Arctic Launcher"
+            "/run/user/1000/doc/AbC/Minecraft/Kia Client"
         )));
         for path in [
             "run/user/1000/doc/x",
@@ -1513,13 +1513,13 @@ mod tests {
     /// space in `Forge 1.8.9` would split that path.
     #[test]
     fn argument_file_round_trips_a_windows_path_with_spaces() {
-        let natives = r"C:\Users\me\AppData\Local\ArcticLauncher\profiles\default\instances\Forge 1.8.9\natives";
+        let natives = r"C:\Users\me\AppData\Local\KiaClient\profiles\default\instances\Forge 1.8.9\natives";
         let classpath = format!(
-            r"C:\Users\me\AppData\Local\ArcticLauncher\shared\libraries\net\minecraft\launchwrapper\1.12\launchwrapper-1.12.jar;{natives}\client.jar"
+            r"C:\Users\me\AppData\Local\KiaClient\shared\libraries\net\minecraft\launchwrapper\1.12\launchwrapper-1.12.jar;{natives}\client.jar"
         );
         let args = vec![
             format!("-Djava.library.path={natives}"),
-            r"-javaagent:C:\Program Files\Arctic Launcher\agent.jar".to_owned(),
+            r"-javaagent:C:\Program Files\Kia Client\agent.jar".to_owned(),
             "-cp".into(),
             classpath,
             "net.minecraft.launchwrapper.Launch".into(),

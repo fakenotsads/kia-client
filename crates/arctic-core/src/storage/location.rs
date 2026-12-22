@@ -95,8 +95,8 @@ impl RootSource {
     }
 }
 
-/// The usual data folder (`%LOCALAPPDATA%\ArcticLauncher`, `~/.local/share/ArcticLauncher`,
-/// `~/Library/Application Support/ArcticLauncher`).
+/// The usual data folder (`%LOCALAPPDATA%\KiaClient`, `~/.local/share/KiaClient`,
+/// `~/Library/Application Support/KiaClient`).
 pub fn default_root() -> Result<PathBuf> {
     dirs::data_local_dir()
         .map(|d| d.join(super::DIR_NAME))
@@ -190,7 +190,7 @@ pub fn inspect_for(folder: &Path, from: &Path) -> Target {
 }
 
 /// Where Arctic's files go when the player picked `picked`: a drive or filesystem root, or a
-/// folder that holds other things, gets an `ArcticLauncher` folder inside; an empty folder, a
+/// folder that holds other things, gets an `KiaClient` folder inside; an empty folder, a
 /// folder with Arctic's files (or an unfinished move) is used as it is.
 pub fn resolve_destination(picked: &Path) -> PathBuf {
     if picked.parent().is_none() {
@@ -1394,7 +1394,7 @@ mod tests {
         let default = tmp.join("default");
         data(&default);
         fs::write(default.join("zzz-locked.dat"), b"held").unwrap();
-        let to = tmp.join("E/ArcticLauncher");
+        let to = tmp.join("E/KiaClient");
         let copy = |from: &Path, to: &Path| {
             if from.ends_with("zzz-locked.dat") {
                 return Err(busy());
@@ -2005,12 +2005,12 @@ mod tests {
         fs::write(crowded.join("thesis.docx"), b"x").unwrap();
         assert_eq!(
             resolve_destination(&crowded),
-            crowded.join("ArcticLauncher")
+            crowded.join("KiaClient")
         );
         let empty = tmp.path().join("empty");
         fs::create_dir_all(&empty).unwrap();
         assert_eq!(resolve_destination(&empty), empty);
-        let own = tmp.path().join("ArcticLauncher");
+        let own = tmp.path().join("KiaClient");
         fs::create_dir_all(&own).unwrap();
         assert_eq!(resolve_destination(&own), own);
         let arctic = tmp.path().join("Elsewhere");
@@ -2022,12 +2022,12 @@ mod tests {
         #[cfg(windows)]
         assert_eq!(
             resolve_destination(Path::new(r"E:\")),
-            Path::new(r"E:\ArcticLauncher")
+            Path::new(r"E:\KiaClient")
         );
         #[cfg(not(windows))]
         assert_eq!(
             resolve_destination(Path::new("/")),
-            Path::new("/ArcticLauncher")
+            Path::new("/KiaClient")
         );
     }
 
@@ -2071,7 +2071,7 @@ mod tests {
         let tmp = tempfile::tempdir().unwrap();
         let default = tmp.path().join("default");
         data(&default);
-        let to = tmp.path().join("E/ArcticLauncher");
+        let to = tmp.path().join("E/KiaClient");
         let env = Env {
             copy: &|f, t| fs::copy(f, t),
             free_space: &|_| Some(2),

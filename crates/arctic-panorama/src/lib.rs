@@ -30,7 +30,7 @@ fn err(e: impl std::fmt::Display) -> Error {
     Error(e.to_string())
 }
 
-/// The file name of face `i` (0..6), as vanilla and the Arctic Client save it.
+/// The file name of face `i` (0..6), as vanilla and the Kia Client save it.
 pub fn face_file(i: usize) -> String {
     format!("panorama_{i}.png")
 }

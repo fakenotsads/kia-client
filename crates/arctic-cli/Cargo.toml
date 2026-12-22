@@ -1,6 +1,6 @@
 [package]
 name = "arctic-cli"
-description = "Arctic Launcher command line interface (headless)."
+description = "Kia Client command line interface (headless)."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -17,10 +17,10 @@ serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.151"
 
 [features]
-default = ["offline-accounts"]
-# Offline (username-only) accounts (on by default; `--no-default-features` leaves them out).
+default = []
+# Offline (username-only) accounts: OFF in Kia Client builds (Microsoft accounts only).
 offline-accounts = ["arctic-core/offline-accounts"]
 
 [[bin]]
-name = "arctic"
+name = "kia"
 path = "src/main.rs"

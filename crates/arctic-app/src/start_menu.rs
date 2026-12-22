@@ -1,4 +1,4 @@
-//! Windows: an "Arctic Launcher" shortcut in the Start menu, so Windows search finds the launcher
+//! Windows: an "Kia Client" shortcut in the Start menu, so Windows search finds the launcher
 //! (it's a single exe with no installer). Made on start, and again whenever the exe has moved.
 
 use std::path::{Path, PathBuf};
@@ -10,8 +10,8 @@ use windows::Win32::System::Com::{
 };
 use windows::Win32::UI::Shell::{IShellLinkW, ShellLink};
 use windows::core::{HSTRING, Interface};
-const NAME: &str = "Arctic Launcher";
-const INSTANCE_DESCRIPTION_PREFIX: &str = "Arctic Launcher — "; // i18n-ignore
+const NAME: &str = "Kia Client";
+const INSTANCE_DESCRIPTION_PREFIX: &str = "Kia Client — "; // i18n-ignore
 /// Which exe the shortcut was last made for (in the launcher's data folder).
 const MARKER: &str = "start-menu-shortcut.txt";
 
@@ -244,7 +244,7 @@ mod tests {
     #[test]
     fn writes_a_shortcut_to_the_exe() {
         let dir = tempfile::tempdir().unwrap();
-        let lnk = dir.path().join("Arctic Launcher.lnk");
+        let lnk = dir.path().join("Kia Client.lnk");
         let exe = std::env::current_exe().unwrap();
         write_link(&exe, &lnk).unwrap();
         let bytes = std::fs::read(&lnk).unwrap();

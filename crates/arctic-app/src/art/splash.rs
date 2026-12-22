@@ -64,7 +64,7 @@ impl Splash {
         painter.text(
             center + vec2(0.0, LOGO_RADIUS + 34.0 + 8.0 * (1.0 - title_alpha)),
             Align2::CENTER_CENTER,
-            "Arctic Launcher",
+            "Kia Client",
             FontId::proportional(24.0),
             p.text.gamma_multiply(title_alpha),
         );

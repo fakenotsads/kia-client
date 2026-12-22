@@ -1,4 +1,4 @@
-//! The built-in Arctic instance takes no mods of the player's: Arctic Client and the Performance
+//! The built-in Arctic instance takes no mods of the player's: Kia Client and the Performance
 //! mods are all it runs. Mods that were already in its folder are kept (never deleted) but put
 //! aside at launch as `*.jar.disabled`, which loaders ignore.
 
@@ -10,7 +10,7 @@ use crate::error::IoContext;
 use crate::instances::Instance;
 
 /// Why a mod can't be added, for CLI and API errors (the app shows a localized note instead).
-pub const BLOCKED: &str = "The built-in Arctic instance doesn't take mods. Make a Fabric instance with Arctic Client on to use your own.";
+pub const BLOCKED: &str = "The built-in Arctic instance doesn't take mods. Make a Fabric instance with Kia Client on to use your own.";
 
 /// Refuses anything that would add a mod to `instance` when it is the built-in Arctic instance.
 pub fn ensure_allows_user_mods(instance: &Instance) -> Result<()> {
@@ -38,7 +38,7 @@ fn launcher_files(game_dir: &Path) -> Vec<String> {
 }
 
 /// Whether the jar `file_name` (with or without `.disabled`) is the launcher's own in `game_dir`:
-/// the Arctic Client, Polarium, the slimmed API's stand-in or a Performance mod.
+/// the Kia Client, Polarium, the slimmed API's stand-in or a Performance mod.
 pub fn is_launcher_file(game_dir: &Path, file_name: &str) -> bool {
     is_ours(files::base_name(file_name), &launcher_files(game_dir))
 }

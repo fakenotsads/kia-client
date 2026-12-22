@@ -20,7 +20,7 @@ use crate::skins::Variant;
 use crate::storage::{DataDirs, load_json, save_json};
 use crate::{Error, Result};
 
-pub const DEFAULT_URL: &str = "https://cosmetics.arcticlauncher.com";
+pub const DEFAULT_URL: &str = ""; // Kia: no cosmetics server yet
 const JOIN_URL: &str = "https://sessionserver.mojang.com/session/minecraft/join";
 const MAX_BYTES: u64 = 2 * 1024 * 1024;
 const CREDENTIALS_FILE: &str = "cosmetics.json";
@@ -1878,7 +1878,7 @@ pub fn write_mod_session(game_dir: &Path, session: &ModSession) -> Result<()> {
         "style": style.id(),
         "fancy": fancy,
         "style_set": style_set,
-        // Server connections through the proxy (the Arctic Client does
+        // Server connections through the proxy (the Kia Client does
         // that part; Minecraft only proxies its own web services).
         "proxy": {
             "enabled": proxy.active().is_some(),
@@ -1911,7 +1911,7 @@ pub fn write_mod_session(game_dir: &Path, session: &ModSession) -> Result<()> {
 
 /// Write `bytes` to `path` for this user only (the session file holds the Arctic token, the proxy password
 /// and the bridge secret): through a temporary file, with no `.bak` of the previous contents, and without
-/// group or other access on Unix. The Arctic Client deletes the file once it has read it.
+/// group or other access on Unix. The Kia Client deletes the file once it has read it.
 fn write_private(path: &Path, bytes: &[u8]) -> Result<()> {
     use std::io::Write;
     if let Some(parent) = path.parent() {

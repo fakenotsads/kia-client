@@ -468,7 +468,7 @@ impl ArcticApp {
         }
     }
 
-    /// "Turn off the Arctic Client?": asked before it goes off in an instance.
+    /// "Turn off the Kia Client?": asked before it goes off in an instance.
     pub(crate) fn client_off_dialog(&mut self, ctx: &egui::Context) {
         let Some(id) = self.client_off_confirm.clone() else {
             return;

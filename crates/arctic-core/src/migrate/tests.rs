@@ -561,7 +561,7 @@ fn a_clean_folder_and_forge_incompatibilities() {
 
 #[test]
 fn the_launchers_own_jars_left_from_another_version_are_not_reported() {
-    // An instance's mods moved to a 1.21.11 instance: the Arctic Client and Polarium of the old
+    // An instance's mods moved to a 1.21.11 instance: the Kia Client and Polarium of the old
     // version are still in the folder, and the launcher replaces them when it starts.
     let root = tempfile::tempdir().unwrap();
     let game_dir = root.path();

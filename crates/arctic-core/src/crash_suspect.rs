@@ -13,7 +13,7 @@ use crate::crash::{Diagnosis, secondary_mod_failure, secondary_stack};
 use crate::crash_conflicts::InstalledMod;
 
 /// Name shown for the Arctic mod's own frames.
-const ARCTIC_NAME: &str = "Arctic Client";
+const ARCTIC_NAME: &str = "Kia Client";
 const ARCTIC_PACKAGE: &str = "com.arcticlauncher.";
 const POLARIUM_PACKAGE: &str = "com.arcticlauncher.polarium.";
 
@@ -127,7 +127,7 @@ pub struct Known {
 pub struct Suspect {
     pub id: String,
     pub name: String,
-    /// Part of Arctic (the Arctic Client or Polarium).
+    /// Part of Arctic (the Kia Client or Polarium).
     pub ours: bool,
 }
 
@@ -1622,8 +1622,8 @@ java.lang.RuntimeException: boom\n\
 \tat foundationgames.enhancedblockentities.util.ResourceUtil.a(ResourceUtil.java:1)\n\
 \tat net.minecraft.class_310.method_1523(class_310.java:1)\n\n";
         let d = diagnose_exit_in(top, -1, dir.path()).unwrap();
-        assert_eq!(d.title, "Arctic Client crashed the game");
-        assert_eq!(named(&d), Some(("Arctic Client", true)));
+        assert_eq!(d.title, "Kia Client crashed the game");
+        assert_eq!(named(&d), Some(("Kia Client", true)));
         assert!(d.detail.contains("send the crash report"));
         let polarium = top.replace(
             "com.arcticlauncher.mod.NameTagDecor",

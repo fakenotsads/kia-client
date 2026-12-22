@@ -377,7 +377,7 @@ impl ArcticApp {
     }
 
     /// The note on the Arctic instance's Mods tab, with a way to start the Fabric instance it
-    /// points to (the new-instance dialog opens on Fabric with the Arctic Client on).
+    /// points to (the new-instance dialog opens on Fabric with the Kia Client on).
     fn arctic_no_mods_card(&mut self, ui: &mut egui::Ui, has_set_aside: bool) {
         let p = self.palette();
         theme::card(p).show(ui, |ui| {

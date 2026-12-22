@@ -1,4 +1,4 @@
-//! Picking the Arctic Client's in-game menu style (onboarding and Settings).
+//! Picking the Kia Client's in-game menu style (onboarding and Settings).
 
 use arctic_core::settings::{ClientStyle, Settings};
 use eframe::egui::{

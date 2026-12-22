@@ -1,4 +1,4 @@
-//! Arctic Client settings (`config/arctic.json` in a game folder) in a
+//! Kia Client settings (`config/arctic.json` in a game folder) in a
 //! bundle: an allow-list of keys, each checked and rebuilt, so a bundle can
 //! only carry values the mod accepts. The proxy and hidden players never
 //! leave the PC.
@@ -115,7 +115,7 @@ impl ClientPart {
         let current = load(&config_path(game_dir))?;
         if current.is_empty() {
             return Err(Error::Other(
-                "no Arctic Client settings yet: start the game with Arctic once".into(),
+                "no Kia Client settings yet: start the game with Arctic once".into(),
             ));
         }
         Self::check(part, &Value::Object(current))
@@ -149,7 +149,7 @@ impl ClientPart {
     }
 }
 
-/// The Arctic Client holds `config/arctic.lock` while its game runs.
+/// The Kia Client holds `config/arctic.lock` while its game runs.
 pub fn in_use(game_dir: &Path) -> bool {
     let Ok(file) = std::fs::OpenOptions::new()
         .write(true)
@@ -178,7 +178,7 @@ fn load(path: &Path) -> Result<Map<String, Value>> {
 
 fn bad(what: &str) -> Error {
     Error::Other(format!(
-        "these Arctic Client settings can't be used: {what}"
+        "these Kia Client settings can't be used: {what}"
     ))
 }
 

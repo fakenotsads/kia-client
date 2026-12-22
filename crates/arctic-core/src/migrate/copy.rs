@@ -492,7 +492,7 @@ fn target(
     Ok((instance, true, notes))
 }
 
-/// A Fabric Loader too old for the Arctic Client is moved up to the one it
+/// A Fabric Loader too old for the Kia Client is moved up to the one it
 /// needs (newer Fabric Loaders keep running older mods).
 /// Preserve Quilt: launch checks its jar's Fabric compatibility and skips the client if needed.
 fn arctic_ready(
@@ -508,7 +508,7 @@ fn arctic_ready(
     match crate::arctic_mod::client_loader(dirs, game) {
         Some(newer) if crate::arctic_mod::loader_fits(game, &newer) => {
             notes.push(format!(
-                "Fabric Loader updated from {version} to {newer} for the Arctic Client"
+                "Fabric Loader updated from {version} to {newer} for the Kia Client"
             ));
             newer
         }

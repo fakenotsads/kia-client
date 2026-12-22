@@ -219,7 +219,7 @@ mod tests {
         assert!(mark_after_crash(&runtime, &log, root, started).is_none());
 
         #[cfg(windows)]
-        let reported_runtime = root.join("runtimes/.named/java-runtime-epsilon/Arctic Client");
+        let reported_runtime = root.join("runtimes/.named/java-runtime-epsilon/Kia Client");
         #[cfg(not(windows))]
         let reported_runtime = runtime.clone();
         fs::write(&report, print(&reported_runtime)).unwrap();

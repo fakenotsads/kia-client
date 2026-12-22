@@ -487,7 +487,7 @@ impl ArcticApp {
             theme::card(p).show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 ui.label(
-                    RichText::new("Arctic Client")
+                    RichText::new("Kia Client")
                         .size(17.0)
                         .strong()
                         .color(p.text),
@@ -519,7 +519,7 @@ impl ArcticApp {
             theme::card(p).show(ui, |ui| {
                 ui.set_width(ui.available_width());
                 ui.label(
-                    RichText::new("Arctic Client")
+                    RichText::new("Kia Client")
                         .size(17.0)
                         .strong()
                         .color(p.text),

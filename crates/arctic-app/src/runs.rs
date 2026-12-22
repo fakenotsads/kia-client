@@ -1198,7 +1198,7 @@ impl ArcticApp {
                 if crashed {
                     run.push_log([LogLine {
                         level: Level::Info,
-                        text: "Need help with this crash? Join our Discord: https://discord.arcticlauncher.com"
+                        text: "Need help with this crash? Open an issue: https://github.com/fakenotsads/kia-client/issues"
                             .into(),
                     }]);
                 }
@@ -1421,7 +1421,7 @@ impl ArcticApp {
 
 impl ArcticApp {
     /// The proxy covers Minecraft's login services for every game, but server
-    /// connections only through the Arctic Client (Fabric/Quilt and Vanilla
+    /// connections only through the Kia Client (Fabric/Quilt and Vanilla
     /// instances that have it on). Say so when a game that skips it starts.
     pub(crate) fn warn_if_proxy_misses_servers(
         &mut self,

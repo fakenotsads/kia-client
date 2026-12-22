@@ -1,5 +1,5 @@
 //! Panoramas (on the Screenshots page): the title-screen panoramas captured in game with the
-//! Arctic Client's "Capture panorama" key, from every instance. Each has a live preview spinning
+//! Kia Client's "Capture panorama" key, from every instance. Each has a live preview spinning
 //! like the title screen, an MP4 export made here (OpenH264, no FFmpeg; see `arctic_panorama`),
 //! and "Set as background" for the launcher and for the game's title screen.
 

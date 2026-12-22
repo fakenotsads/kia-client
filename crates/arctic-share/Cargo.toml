@@ -1,6 +1,6 @@
 [package]
 name = "arctic-share"
-description = "Arctic Launcher peer-to-peer world sharing."
+description = "Kia Client peer-to-peer world sharing."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

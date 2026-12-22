@@ -25,7 +25,7 @@ const ACCEPT_POLL: Duration = Duration::from_millis(100);
 const DONE_PAGE: &str = concat!(
     "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">",
     "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
-    "<title>Signed in - Arctic Launcher</title><style>",
+    "<title>Signed in - Kia Client</title><style>",
     "*{box-sizing:border-box}html,body{height:100%;margin:0}",
     "body{display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;",
     "color:#e6f1ff;background:radial-gradient(120% 90% at 50% 0%,#14304d 0%,#0b1320 55%,#070c16 100%)}",
@@ -49,8 +49,8 @@ const DONE_PAGE: &str = concat!(
     "<use href=\"#arm\" transform=\"rotate(180)\"/><use href=\"#arm\" transform=\"rotate(240)\"/><use href=\"#arm\" transform=\"rotate(300)\"/></g>",
     "</svg><div class=\"tick\">&#10003;</div>",
     "<h1>You're signed in</h1>",
-    "<p>You can close this tab and go back to Arctic Launcher.</p>",
-    "<p class=\"fine\">Arctic Launcher</p>",
+    "<p>You can close this tab and go back to Kia Client.</p>",
+    "<p class=\"fine\">Kia Client</p>",
     "</main></body></html>"
 );
 

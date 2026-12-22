@@ -1,6 +1,6 @@
 //! PvP clients: their own mods for each version (LabyMod, Lunar, Feather)
 //! and their HUD setups (LabyMod, Lunar, Badlion, Feather). The clients
-//! themselves aren't carried over; the Arctic Client takes their place.
+//! themselves aren't carried over; the Kia Client takes their place.
 
 use std::path::{Path, PathBuf};
 
@@ -10,7 +10,7 @@ use super::{app_data, dot_minecraft, found, loader, memory, read_json, subdirs};
 use crate::migrate::{Found, Launcher, Scan, hud};
 
 const NO_CLIENT: &str =
-    "The client itself and its own add-ons stay behind; the Arctic Client takes their place";
+    "The client itself and its own add-ons stay behind; the Kia Client takes their place";
 
 pub fn labymod(scan: &mut Scan) {
     let Some(root) = app_data().map(|d| d.join("LabyMod")) else {

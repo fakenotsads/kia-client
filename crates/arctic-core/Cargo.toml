@@ -1,6 +1,6 @@
 [package]
 name = "arctic-core"
-description = "Core library for Arctic Launcher: auth, versions, Java runtimes, launching, updates."
+description = "Core library for Kia Client: auth, versions, Java runtimes, launching, updates."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

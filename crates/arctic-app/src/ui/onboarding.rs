@@ -624,7 +624,7 @@ impl ArcticApp {
         );
         ui.add_space(12.0);
         // The Arctic instance always has the client; this is the launcher-wide switch
-        // (Settings → Arctic Client has the same one).
+        // (Settings → Kia Client has the same one).
         let mut client = self.settings.play_with_client;
         if ui
             .checkbox(&mut client, t!("play.play_with_the_arctic_client"))
@@ -961,7 +961,7 @@ fn font_card(
 }
 
 /// The line both font cards show (the brand name reads the same in every language).
-const FONT_SAMPLE: &str = "Arctic Client"; // i18n-ignore
+const FONT_SAMPLE: &str = "Kia Client"; // i18n-ignore
 
 /// Blocky 7-row glyphs for the letters in `FONT_SAMPLE` (`#` is a lit pixel).
 fn pixel_glyph(c: char) -> &'static [&'static str; 7] {

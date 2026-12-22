@@ -267,7 +267,7 @@ mod tests {
 EventType=APPCRASH
 AppSessionGuid=00001234-0001-000a-4f65-de7743e5da01
 Sig[0].Name=Application Name
-Sig[0].Value=Arctic Client.exe
+Sig[0].Value=Kia Client.exe
 Sig[3].Name=Fault Module Name
 Sig[4].Name=Fault Module Version
 Sig[4].Value=27.20.100.8681
@@ -277,9 +277,9 @@ Sig[6].Value=c0000005
 Sig[7].Name=Exception Offset
 Sig[7].Value=00001234
 LoadedModule[0]=C:\Windows\jvm.dll
-AppPath=C:\Users\Renée\Arctic Client.exe
+AppPath=C:\Users\Renée\Kia Client.exe
 ";
-    const EXE: &str = "Arctic Client.exe";
+    const EXE: &str = "Kia Client.exe";
     const PID: u32 = 0x1234;
 
     #[test]
@@ -350,26 +350,26 @@ AppPath=C:\Users\Renée\Arctic Client.exe
             .collect::<Vec<_>>()
             .join("\n");
         write(
-            "AppCrash_Arctic Client.exe_one",
+            "AppCrash_Kia Client.exe_one",
             &format!("{pidless}\nEventTime=116444736000000000"),
         );
         assert!(scan_dir(start, exit).is_none());
         write(
-            "AppCrash_Arctic Client.exe_one",
+            "AppCrash_Kia Client.exe_one",
             &format!("{pidless}\n{}", "x".repeat(MAX_BYTES as usize)),
         );
         assert!(scan_dir(start, exit).is_none());
-        write("AppCrash_Arctic Client.exe_one", &pidless);
+        write("AppCrash_Kia Client.exe_one", &pidless);
         assert_eq!(scan_dir(start, exit).unwrap().module, "ig9icd64.dll");
         assert!(scan_dir(exit + Duration::from_secs(2), exit + Duration::from_secs(3)).is_none());
         assert!(scan_dir(start, exit + Duration::from_secs(30)).is_none());
         write(
-            "AppCrash_Arctic Client.exe_two",
+            "AppCrash_Kia Client.exe_two",
             &pidless.replace("ig9icd64.dll", "other.dll"),
         );
         assert!(scan_dir(start, exit).is_none());
         write(
-            "AppCrash_Arctic Client.exe_three",
+            "AppCrash_Kia Client.exe_three",
             &format!("{pidless}\nProcessId=0x1234\n"),
         );
         assert_eq!(scan_dir(start, exit).unwrap().module, "ig9icd64.dll");

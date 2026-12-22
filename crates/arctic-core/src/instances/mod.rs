@@ -1,7 +1,7 @@
 //! Instances: isolated game directories.
 //!
 //! Every profile has the built-in "Arctic" instance (see [`builtin`]): the
-//! Arctic Client and Polarium on Fabric, following the version picked on the
+//! Kia Client and Polarium on Fabric, following the version picked on the
 //! Play tab. User-created instances (Vanilla or a mod loader) live next to it
 //! under `instances/<id>/` and reuse the shared libraries, assets and runtimes.
 
@@ -210,7 +210,7 @@ impl Instance {
         self.builtin
     }
 
-    /// Whether games of this instance run with the Arctic Client (the global "Play with Arctic
+    /// Whether games of this instance run with the Kia Client (the global "Play with Arctic
     /// Client" setting aside): always for the built-in Arctic instance, never for plain Vanilla
     /// ones, and the instance's switch for loaders.
     pub fn arctic_client(&self) -> bool {
@@ -229,7 +229,7 @@ impl Instance {
         !self.builtin && self.loader.kind().is_none()
     }
 
-    /// Whether the player gets an Arctic Client switch for this instance: not on the Arctic
+    /// Whether the player gets an Kia Client switch for this instance: not on the Arctic
     /// instance (always on) nor on Vanilla ones (Vanilla stays vanilla); loaders keep theirs.
     pub fn has_arctic_switch(&self) -> bool {
         !self.builtin && self.loader.kind().is_some()

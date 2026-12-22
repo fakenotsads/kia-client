@@ -4,13 +4,13 @@ use std::path::PathBuf;
 
 use clap::{Args, Parser, Subcommand};
 
-/// Arctic Launcher from the command line: list, install and launch vanilla
+/// Kia Client from the command line: list, install and launch vanilla
 /// Minecraft, manage accounts, and open the launcher.
 #[derive(Debug, Parser)]
 #[command(name = "arctic", version, about, long_about = None)]
 pub struct Cli {
     /// Use this data directory instead of the default
-    /// (%LOCALAPPDATA%\ArcticLauncher).
+    /// (%LOCALAPPDATA%\KiaClient).
     #[arg(long, global = true, value_name = "DIR", env = "ARCTIC_DATA_DIR")]
     pub data_dir: Option<PathBuf>,
 
@@ -89,7 +89,7 @@ pub enum Command {
     /// An instance's singleplayer worlds: list, import, back up, remove.
     #[command(subcommand)]
     Worlds(WorldsCommand),
-    /// Arctic Client waypoints (per world; the game shows them on its Compass).
+    /// Kia Client waypoints (per world; the game shows them on its Compass).
     #[command(subcommand)]
     Waypoints(WaypointsCommand),
     /// Saved multiplayer servers: who's online, ping and MOTD. Join one
@@ -121,7 +121,7 @@ pub enum Command {
     /// Screenshots from every instance.
     #[command(subcommand)]
     Screenshots(ScreenshotsCommand),
-    /// Saved replays (Arctic Client). Watch one with `arctic launch --replay FILE`.
+    /// Saved replays (Kia Client). Watch one with `arctic launch --replay FILE`.
     #[command(subcommand)]
     Replays(ReplaysCommand),
     /// Show an instance's last game log, or the launcher's.
@@ -763,7 +763,7 @@ pub enum ShareWhat {
     /// HUD layout: which widgets are on, where, and how big.
     Hud,
     Crosshair,
-    /// All Arctic Client settings: HUD, crosshair, style, features, keys.
+    /// All Kia Client settings: HUD, crosshair, style, features, keys.
     Client,
     /// Launcher settings, every instance and its client settings.
     Profile,
@@ -902,7 +902,7 @@ pub struct InstanceEditArgs {
     /// Icon color as `#rrggbb`, or `default` for the theme's.
     #[arg(long)]
     pub color: Option<String>,
-    /// Arctic Client (Fabric, Quilt and Forge instances; always on for Arctic, never on Vanilla).
+    /// Kia Client (Fabric, Quilt and Forge instances; always on for Arctic, never on Vanilla).
     #[arg(long, value_enum)]
     pub arctic_client: Option<Switch>,
     /// Java executable, or `default` for the launcher's choice.
@@ -1307,7 +1307,7 @@ pub struct LaunchArgs {
     #[arg(long, value_name = "FOLDER")]
     pub world: Option<String>,
 
-    /// Watch this replay (an .mcpr file) once the game is up (Arctic Client).
+    /// Watch this replay (an .mcpr file) once the game is up (Kia Client).
     #[arg(long, value_name = "FILE", conflicts_with_all = ["server", "world"])]
     pub replay: Option<std::path::PathBuf>,
 

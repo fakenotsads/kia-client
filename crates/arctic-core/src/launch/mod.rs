@@ -77,19 +77,19 @@ pub enum QuickPlay {
     Server(String),
     /// A world's folder name in `saves`.
     World(String),
-    /// Start a duel from the title screen (Arctic Client): a flat arena
+    /// Start a duel from the title screen (Kia Client): a flat arena
     /// with this kit, shared through Play together, with this friend
     /// (Arctic id, name) invited.
     Duel {
         kit: String,
         friend: Option<(String, String)>,
     },
-    /// Watch a replay (an `.mcpr` file) from the title screen (Arctic Client).
+    /// Watch a replay (an `.mcpr` file) from the title screen (Kia Client).
     Replay(PathBuf),
 }
 
 impl QuickPlay {
-    /// What the Arctic Client reads from its session file for a replay.
+    /// What the Kia Client reads from its session file for a replay.
     pub fn replay_json(&self) -> Option<serde_json::Value> {
         let QuickPlay::Replay(file) = self else {
             return None;
@@ -97,7 +97,7 @@ impl QuickPlay {
         Some(serde_json::json!({ "file": file, "at": unix_now() }))
     }
 
-    /// What the Arctic Client reads from its session file for a duel.
+    /// What the Kia Client reads from its session file for a duel.
     pub fn duel_json(&self) -> Option<serde_json::Value> {
         let QuickPlay::Duel { kit, friend } = self else {
             return None;
@@ -607,7 +607,7 @@ mod shaders_on_tests {
 }
 
 fn prepare_files(req: &LaunchRequest, game_dir: &Path, progress: Progress) -> Result<LaunchPlan> {
-    // "Play with Arctic Client" is off in Settings: the game starts as if the instance had no client
+    // "Play with Kia Client" is off in Settings: the game starts as if the instance had no client
     // (the mod is taken out of its mods folder, no client flags or login sharing).
     if !req.settings.play_with_client && req.instance.arctic_mod {
         let mut instance = req.instance.clone();
@@ -749,7 +749,7 @@ fn prepare_files(req: &LaunchRequest, game_dir: &Path, progress: Progress) -> Re
         timer.step("vanilla files");
         base
     };
-    // Picking the loader, its profile, the Arctic Client's jar and the performance mods need
+    // Picking the loader, its profile, the Kia Client's jar and the performance mods need
     // none of the vanilla files (Fabric's profile is one small download), so they are done while
     // those are checked and fetched. Their progress is held back until the vanilla files are in,
     // so the stages arrive in the order they always did. "Gentle launch" keeps one thing at a time.
@@ -867,7 +867,7 @@ fn prepare_files(req: &LaunchRequest, game_dir: &Path, progress: Progress) -> Re
                 )?;
                 timer.step("loader profile");
                 if kind == loaders::LoaderKind::Forge {
-                    // Forge instances: the Arctic Client's Forge build, where there is one (1.8.9).
+                    // Forge instances: the Kia Client's Forge build, where there is one (1.8.9).
                     arctic_mod::sync_forge(
                         &game_dir.join("mods"),
                         &vanilla.id,
@@ -892,7 +892,7 @@ fn prepare_files(req: &LaunchRequest, game_dir: &Path, progress: Progress) -> Re
                     }
                     timer.step("performance mods");
                 } else {
-                    // NeoForge: no Arctic Client build. A jar an earlier Fabric run left in
+                    // NeoForge: no Kia Client build. A jar an earlier Fabric run left in
                     // mods/ would crash the game (and be attached as an agent): take it out.
                     arctic_mod::remove_managed(&game_dir.join("mods"));
                 }
@@ -995,7 +995,7 @@ fn prepare_files(req: &LaunchRequest, game_dir: &Path, progress: Progress) -> Re
 }
 
 /// What a launch does about its loader, apart from the game's own files: pick it, and for
-/// Fabric and Quilt the profile, the Arctic Client's jar and the performance mods.
+/// Fabric and Quilt the profile, the Kia Client's jar and the performance mods.
 struct LoaderSide<'a> {
     req: &'a LaunchRequest<'a>,
     game_dir: &'a Path,
@@ -1010,7 +1010,7 @@ struct LoaderSide<'a> {
 struct FabricLike {
     profile: VersionJson,
     vanilla_client: DownloadJob,
-    /// The Arctic Client is in: the game gets the Arctic session.
+    /// The Kia Client is in: the game gets the Arctic session.
     share_session: bool,
 }
 
@@ -1095,7 +1095,7 @@ impl LoaderSide<'_> {
         let fits = arctic_mod_fits(dirs, &vanilla.id, kind, loader_version, &profile, progress)?;
         if req.instance.arctic_mod && !fits {
             log::warn!(
-                "{} Loader {loader_version} cannot provide the Fabric Loader version needed by the Arctic Client on {}; starting without it",
+                "{} Loader {loader_version} cannot provide the Fabric Loader version needed by the Kia Client on {}; starting without it",
                 kind.label(),
                 vanilla.id
             );
@@ -1255,7 +1255,7 @@ fn arctic_mod_fits(
 }
 
 /// The loader to launch with. Vanilla instances run on Fabric, invisible
-/// to the player, for the Arctic Client (versions it supports) and the
+/// to the player, for the Kia Client (versions it supports) and the
 /// Performance mods (any version Fabric supports), unless both are off
 /// ("pure vanilla"). Plain Vanilla instances never get Fabric, whatever their flags.
 pub(crate) fn effective_loader(
@@ -1498,7 +1498,7 @@ pub fn plan(req: &LaunchRequest, inst: &Installation) -> LaunchPlan {
         let vars = HashMap::from([("path", path.display().to_string())]);
         substitute(template, &vars)
     });
-    // The Arctic Client loads the classes a start needs ahead of the game on other cores
+    // The Kia Client loads the classes a start needs ahead of the game on other cores
     // (see startup_cache); it must be there to do it.
     let preload_flags = match inst.version.java_version.as_ref() {
         Some(java)
@@ -1703,7 +1703,7 @@ fn quick_play(
             "quickPlaySingleplayer",
             folder,
         ),
-        // The game starts at its title screen; the Arctic Client does the rest.
+        // The game starts at its title screen; the Kia Client does the rest.
         QuickPlay::Duel { .. } | QuickPlay::Replay(_) => return,
     };
     if takes_placeholder(version, key) {

@@ -1,6 +1,6 @@
 [package]
 name = "arctic-app"
-description = "Arctic Launcher desktop app (egui)."
+description = "Kia Client desktop app (egui)."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -52,12 +52,12 @@ aes-gcm = "0.10.3"
 zip = { version = "8.6.0", default-features = false, features = ["deflate"] }
 
 [features]
-default = ["offline-accounts"]
-# Offline (username-only) accounts (on by default; `--no-default-features` leaves them out).
+default = []
+# Offline (username-only) accounts: OFF in Kia Client builds (Microsoft accounts only).
 offline-accounts = ["arctic-core/offline-accounts"]
 
 [[bin]]
-name = "arctic-launcher"
+name = "kia-client"
 path = "src/main.rs"
 
 [build-dependencies]

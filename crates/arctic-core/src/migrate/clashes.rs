@@ -86,7 +86,7 @@ pub fn check(mods_dir: &Path, loader: LoaderKind, game: &str) -> Vec<Clash> {
     out
 }
 
-/// Files the launcher keeps by itself (the Arctic Client, Polarium, the Performance mods): it puts the
+/// Files the launcher keeps by itself (the Kia Client, Polarium, the Performance mods): it puts the
 /// right ones in at every start, so a copy left from another game version (an instance's mods moved
 /// to another version) isn't a problem to report.
 fn managed_files(mods_dir: &Path) -> Vec<String> {

@@ -97,7 +97,7 @@ pub struct Settings {
     /// The panorama is the background. Stored with `backdrop: "custom"` rather than a backdrop of its own,
     /// so an older launcher reading these settings sees a value it knows.
     pub panorama_backdrop_on: bool,
-    /// A captured panorama folder the Arctic Client shows behind its title screen (`None`: its usual
+    /// A captured panorama folder the Kia Client shows behind its title screen (`None`: its usual
     /// background). Sent to the game when it starts; see [`Settings::title_panorama_set`].
     pub title_panorama: Option<PathBuf>,
     /// When [`Settings::title_panorama`] was last changed here (Unix seconds; 0: never). The game takes the
@@ -123,17 +123,17 @@ pub struct Settings {
     pub tray_asked: bool,
     /// The setup's "how did you hear about us?" question was shown (it is asked once).
     pub heard_asked: bool,
-    /// The "Arctic Client already includes most of this" notice was shown when another client
+    /// The "Kia Client already includes most of this" notice was shown when another client
     /// was brought in (it is shown once).
     pub external_client_notice_seen: bool,
     /// Versions starred in the version picker.
     pub favorite_versions: Vec<String>,
-    /// Menu style of the Arctic Client in game.
+    /// Menu style of the Kia Client in game.
     pub client_style: ClientStyle,
     /// When `client_style` was picked (Unix seconds; 0 = never). The game
     /// adopts a newer pick, but keeps a style changed in game until then.
     pub client_style_set: u64,
-    /// Fancy mode of the Arctic Client: smooth font and rounded shapes.
+    /// Fancy mode of the Kia Client: smooth font and rounded shapes.
     /// Picked together with `client_style` (same timestamp).
     pub client_fancy: bool,
     /// Friends may see which server you're on (last known from the Arctic
@@ -148,7 +148,7 @@ pub struct Settings {
     pub show_sponsor: bool,
     /// A "Quick tip" card in the sidebar: one feature at a time.
     pub quick_tips: bool,
-    /// Games start with the Arctic Client (the mod). Off: no instance gets it, whatever its own switch says.
+    /// Games start with the Kia Client (the mod). Off: no instance gets it, whatever its own switch says.
     pub play_with_client: bool,
     /// How big the launcher's interface is, in percent on top of the system's display scaling;
     /// 0 is Auto (a little smaller on crowded screens, see arctic-app's zoom.rs).
@@ -204,7 +204,7 @@ impl Default for VoiceSettings {
     }
 }
 
-/// How the Arctic Client styles Minecraft's menus.
+/// How the Kia Client styles Minecraft's menus.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum ClientStyle {
@@ -383,7 +383,7 @@ impl Default for Settings {
             confirm_join_launch: true,
             check_mods_for_malware: true,
             exit_games_with_launcher: false,
-            show_sponsor: true,
+            show_sponsor: false, // Kia Client: no sponsor
             quick_tips: true,
             play_with_client: true,
             interface_size: 0,

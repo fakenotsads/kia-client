@@ -185,7 +185,7 @@ fn gui_size(p: &Value) -> (f64, f64) {
 }
 
 /// The mod's box as screen fractions, pinned to the nearest edge like the
-/// Arctic Client's HUD editor does. Never-placed mods (all zero) stay
+/// Kia Client's HUD editor does. Never-placed mods (all zero) stay
 /// arranged automatically.
 fn place(m: &Value, (w, h): (f64, f64)) -> Option<Anchor> {
     let corner = |key: &str| {

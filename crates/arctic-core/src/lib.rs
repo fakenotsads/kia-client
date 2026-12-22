@@ -1,4 +1,4 @@
-//! Arctic Launcher core library.
+//! Kia Client core library.
 //!
 //! Everything that is not UI lives here so it can be unit-tested and reused
 //! (e.g. by a future CLI or Linux build). The egui app in `arctic-app` only
@@ -58,7 +58,7 @@ pub mod worlds;
 pub use error::{Error, Result};
 
 /// Human-readable product name.
-pub const APP_NAME: &str = "Arctic Launcher";
+pub const APP_NAME: &str = "Kia Client";
 /// Crate version, used for update checks and `${launcher_version}`. Internal test builds
 /// (tools/publish-internal.sh) set `ARCTIC_INTERNAL_VERSION` at build time (`X.Y.Z-int.N`);
 /// every other build, releases included, uses the version in Cargo.toml.
@@ -67,7 +67,7 @@ pub const APP_VERSION: &str = match option_env!("ARCTIC_INTERNAL_VERSION") {
     None => env!("CARGO_PKG_VERSION"),
 };
 /// Brand passed to the game as `${launcher_name}`.
-pub const LAUNCHER_BRAND: &str = "arctic-launcher";
+pub const LAUNCHER_BRAND: &str = "kia-client";
 
 /// Snapshot of a long-running operation for progress UIs. `total == 0`
 /// means "indeterminate".

@@ -370,7 +370,7 @@ impl ArcticApp {
             ui.label(RichText::new("Client").size(17.0).strong().color(p.text));
             ui.label(
                 RichText::new(
-                    "We're building our own Arctic Client for Bedrock. Until it's ready, the game starts as it is from here.",
+                    "We're building our own Kia Client for Bedrock. Until it's ready, the game starts as it is from here.",
                 )
                 .color(p.muted),
             );

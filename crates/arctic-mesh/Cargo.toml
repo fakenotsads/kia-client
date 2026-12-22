@@ -1,6 +1,6 @@
 [package]
 name = "arctic-mesh"
-description = "Arctic Launcher mesh cosmetics: a restricted glTF 2.0 (GLB) subset, checked and flattened for the server, launcher and game."
+description = "Kia Client mesh cosmetics: a restricted glTF 2.0 (GLB) subset, checked and flattened for the server, launcher and game."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

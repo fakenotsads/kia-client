@@ -1,5 +1,5 @@
 //! Sharing and backups: an instance (as a mod list), a HUD layout, a
-//! crosshair, all Arctic Client settings, or a whole profile, as a small
+//! crosshair, all Kia Client settings, or a whole profile, as a small
 //! JSON bundle. A bundle travels as a `.json` file, one line of text
 //! (`arctic1.…`) or a short code stored on the Arctic server.
 //!
@@ -141,7 +141,7 @@ impl Bundle {
                 (Part::Hud, None) => "A HUD layout".into(),
                 (Part::Crosshair, _) => "A crosshair".into(),
                 (Part::All, _) => format!(
-                    "Arctic Client settings ({} of them: HUD, crosshair, features, keys)",
+                    "Kia Client settings ({} of them: HUD, crosshair, features, keys)",
                     c.values.len()
                 ),
             },

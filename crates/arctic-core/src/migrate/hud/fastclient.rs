@@ -154,7 +154,7 @@ pub fn instances(game_root: &Path, launcher_data: Option<&Path>, scan: &mut Scan
 }
 
 const NO_CLIENT: &str =
-    "Fast Client's own mods and client files stay behind; the Arctic Client takes their place";
+    "Fast Client's own mods and client files stay behind; the Kia Client takes their place";
 
 /// `~/x` as a path under `home`.
 fn expand(path: &str, home: Option<&Path>) -> PathBuf {

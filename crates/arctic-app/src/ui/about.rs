@@ -8,13 +8,13 @@ use crate::art::{brand_mark, glow};
 use crate::theme;
 use crate::widgets;
 use crate::{t, tf};
-pub(super) const WEBSITE: &str = "https://arcticlauncher.com";
+pub(super) const WEBSITE: &str = "https://github.com/fakenotsads/kia-client";
 /// The exact sentence Mojang asks for; not translated.
 const MOJANG_DISCLAIMER: &str =
     "NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT."; // i18n-ignore
-const FEATURES_URL: &str = "https://arcticlauncher.com/features";
-pub(crate) const DISCORD: &str = "https://discord.arcticlauncher.com";
-const SUPPORT_EMAIL: &str = "support@arcticlauncher.com";
+const FEATURES_URL: &str = "https://github.com/fakenotsads/kia-client";
+pub(crate) const DISCORD: &str = "https://github.com/fakenotsads/kia-client";
+const SUPPORT_EMAIL: &str = "support@scenthabitbd.shop";
 
 impl ArcticApp {
     pub(crate) fn about_tab(&mut self, ui: &mut egui::Ui) {
@@ -58,7 +58,7 @@ impl ArcticApp {
             );
             ui.add_space(8.0);
             crate::widgets::row(ui, |ui| {
-                if widgets::button(ui, p, Some(Icon::External), "arcticlauncher.com", false)
+                if widgets::button(ui, p, Some(Icon::External), "github.com/fakenotsads/kia-client", false)
                     .clicked()
                 {
                     ui.ctx().open_url(egui::OpenUrl::new_tab(WEBSITE));

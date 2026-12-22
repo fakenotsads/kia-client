@@ -199,7 +199,7 @@ impl DllFailure {
         );
         // A game-specific native library can fail even when its Java executable starts.
         let branded_status = if source_status == Some(0) && source != exe && !unexpected_missing {
-            probe_version(&mut report, "Branded Arctic Client.exe", command(exe))
+            probe_version(&mut report, "Branded Kia Client.exe", command(exe))
         } else {
             None
         };

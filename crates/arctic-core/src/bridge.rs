@@ -1,4 +1,4 @@
-//! The launcher bridge: lets a running Arctic Client switch accounts in game.
+//! The launcher bridge: lets a running Kia Client switch accounts in game.
 //!
 //! A tiny HTTP server on 127.0.0.1 (random port) answers only requests with
 //! the secret written into that game's session file. The game can list the
@@ -69,19 +69,19 @@ pub trait Accounts: Send + Sync + 'static {
     /// the browser. Credentials never go through the game.
     fn add(&self) -> Result<()> {
         Err(crate::Error::Other(
-            "add accounts in Arctic Launcher (or with `arctic accounts login`)".into(),
+            "add accounts in Kia Client (or with `arctic accounts login`)".into(),
         ))
     }
     /// Add an offline account (a name, no sign-in) to the launcher's accounts.
     fn add_offline(&self, _name: &str) -> Result<()> {
         Err(crate::Error::Other(
-            "add accounts in Arctic Launcher (or with `arctic accounts add`)".into(),
+            "add accounts in Kia Client (or with `arctic accounts add`)".into(),
         ))
     }
     /// Remove an account from the launcher's accounts (the game asks after its own confirmation).
     fn remove(&self, _id: &str) -> Result<()> {
         Err(crate::Error::Other(
-            "remove accounts in Arctic Launcher".into(),
+            "remove accounts in Kia Client".into(),
         ))
     }
     /// The account's 8×8 head as a PNG (no secrets), for the game's account list.
@@ -92,7 +92,7 @@ pub trait Accounts: Send + Sync + 'static {
     /// clipboard as a picture, which the game itself can't always do.
     fn copy_image(&self, _path: &str) -> Result<()> {
         Err(crate::Error::Other(
-            "copying pictures needs Arctic Launcher".into(),
+            "copying pictures needs Kia Client".into(),
         ))
     }
 
@@ -106,7 +106,7 @@ pub trait Accounts: Send + Sync + 'static {
     /// game can't read). Only Modrinth's CDN is fetched.
     fn icon(&self, _url: &str, _size: u32) -> Result<Vec<u8>> {
         Err(crate::Error::Other(
-            "icons come from Arctic Launcher".into(),
+            "icons come from Kia Client".into(),
         ))
     }
 
@@ -114,7 +114,7 @@ pub trait Accounts: Send + Sync + 'static {
     /// the answer says who's speaking. Only the launcher does voice.
     fn voice(&self, _state: &[u8]) -> Result<String> {
         Err(crate::Error::Other(
-            "voice chat runs in Arctic Launcher".into(),
+            "voice chat runs in Kia Client".into(),
         ))
     }
 
@@ -133,19 +133,19 @@ pub trait Accounts: Send + Sync + 'static {
     /// The launcher's skin library (JSON): `[{"id", "name", "slim", "png"}]`,
     /// `png` in base64, for the game's skin picker.
     fn skins(&self) -> Result<String> {
-        Err(crate::Error::Other("skins live in Arctic Launcher".into()))
+        Err(crate::Error::Other("skins live in Kia Client".into()))
     }
 
     /// Wear a library skin (`None`: back to the Minecraft skin) as the
     /// Arctic look, the same as picking it in the launcher.
     fn wear_skin(&self, _id: Option<&str>) -> Result<()> {
-        Err(crate::Error::Other("skins live in Arctic Launcher".into()))
+        Err(crate::Error::Other("skins live in Kia Client".into()))
     }
 
     /// Add a skin file to the library under `name` and wear it, the same as "Add skin…" in the
     /// launcher. `slim`: the arm model picked in the game (`None`: by the file).
     fn add_skin(&self, _name: &str, _png: &[u8], _slim: Option<bool>) -> Result<()> {
-        Err(crate::Error::Other("skins live in Arctic Launcher".into()))
+        Err(crate::Error::Other("skins live in Kia Client".into()))
     }
 
     /// The game polls for a server to join (`launch` is the token from its session file). Returns
@@ -158,7 +158,7 @@ pub trait Accounts: Send + Sync + 'static {
     /// "status", "code": …}`; the answer is the current state.
     fn together(&self, _request: &[u8]) -> Result<String> {
         Err(crate::Error::Other(
-            "play together runs in Arctic Launcher".into(),
+            "play together runs in Kia Client".into(),
         ))
     }
 
@@ -166,7 +166,7 @@ pub trait Accounts: Send + Sync + 'static {
     /// launcher's Panoramas page, ready to make a video. Only folders that are captures are taken.
     fn panorama(&self, _request: &[u8]) -> Result<()> {
         Err(crate::Error::Other(
-            "panorama videos are made in Arctic Launcher".into(),
+            "panorama videos are made in Kia Client".into(),
         ))
     }
 }
@@ -343,7 +343,7 @@ fn respond(request: &Request, accounts: &dyn Accounts) -> (&'static str, String)
                 return (
                     "409 Conflict",
                     serde_json::json!({
-                        "error": "You are signed in to Arctic. Add names in Arctic Launcher.",
+                        "error": "You are signed in to Arctic. Add names in Kia Client.",
                         "arctic_signed_in": true,
                     })
                     .to_string(),

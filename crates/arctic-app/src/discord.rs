@@ -1,9 +1,9 @@
-//! Discord Rich Presence: "Playing Arctic Launcher" with what's being
+//! Discord Rich Presence: "Playing Kia Client" with what's being
 //! played. A background thread owns the IPC connection, retries while
 //! Discord isn't running, and only talks to Discord when the presence
 //! actually changes.
 //!
-//! While the game runs, the Arctic Client reports where it is over the
+//! While the game runs, the Kia Client reports where it is over the
 //! launcher's local bridge (the same `/v1/voice` report friends' voice
 //! already uses). With "Show server in Discord status" on, that place
 //! becomes the top line. The report is read on the UI thread; this module
@@ -16,14 +16,14 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use crate::t;
 use discord_rich_presence::activity::{Activity, ActivityType, Assets, Button, Timestamps};
 use discord_rich_presence::{DiscordIpc, DiscordIpcClient};
-/// Discord application "Arctic Launcher".
-const APP_ID: &str = "1553107151306760263";
-/// Discord application "Arctic Client", shown while the game runs (Discord
+/// Discord application "Kia Client".
+const APP_ID: &str = ""; // Kia: set own Discord application ID to enable
+/// Discord application "Kia Client", shown while the game runs (Discord
 /// titles a presence with its application's name).
-const CLIENT_APP_ID: &str = "1554589488825639042";
+const CLIENT_APP_ID: &str = ""; // Kia: set own Discord application ID to enable
 const LOGO: &str =
-    "https://raw.githubusercontent.com/brksfrb/arctic-launcher/main/docs/assets/icon.png";
-const SITE: &str = "https://arcticlauncher.com";
+    "";
+const SITE: &str = "https://github.com/fakenotsads/kia-client";
 /// How often to look for Discord again while it isn't running.
 const RETRY: Duration = Duration::from_secs(20);
 /// Discord rejects a line longer than this.
@@ -46,7 +46,7 @@ pub struct Presence {
     pub large_text: String,
     /// Unix milliseconds; Discord shows the elapsed time.
     pub since: i64,
-    /// The game is running (shown as the Arctic Client).
+    /// The game is running (shown as the Kia Client).
     pub in_game: bool,
 }
 
@@ -162,7 +162,7 @@ fn presence_for(
         None => Presence {
             details: t!("tasks.in_the_launcher").into(),
             state: None,
-            large_text: "Arctic Launcher".into(),
+            large_text: "Kia Client".into(),
             since: launcher_since,
             in_game: false,
         },
@@ -195,12 +195,12 @@ fn in_game_lines(
         Some(raw) => Lines {
             details: clip(&server_label(raw)),
             state: Some(clip(&format!("{version} · {loader}"))),
-            large_text: clip(together.unwrap_or("Arctic Client")),
+            large_text: clip(together.unwrap_or("Kia Client")),
         },
         None => Lines {
             details: clip(version),
             state: Some(clip(together.unwrap_or(loader))),
-            large_text: "Arctic Client".into(),
+            large_text: "Kia Client".into(),
         },
     }
 }
@@ -311,6 +311,11 @@ fn clip(text: &str) -> String {
 }
 
 fn worker(rx: Receiver<Option<Presence>>) {
+    if APP_ID.is_empty() && CLIENT_APP_ID.is_empty() {
+        // Kia Client has no Discord application yet; presence stays off.
+        while rx.recv().is_ok() {}
+        return;
+    }
     // The connection and the application it speaks for.
     let mut client: Option<(DiscordIpcClient, &str)> = None;
     let mut want: Option<Presence> = None;
@@ -417,7 +422,7 @@ mod tests {
         let expected = (
             "Minecraft 1.21.11".into(),
             Some("Vanilla".into()),
-            "Arctic Client".into(),
+            "Kia Client".into(),
         );
         assert_eq!(menus, expected);
         assert_eq!(off, expected);
@@ -432,7 +437,7 @@ mod tests {
             (
                 "premium.blocksmc.com".into(),
                 Some("Minecraft 1.21.11 · Vanilla".into()),
-                "Arctic Client".into(),
+                "Kia Client".into(),
             )
         );
         assert_eq!(lines(true, Some("Singleplayer"), None).0, "Singleplayer");
@@ -445,7 +450,7 @@ mod tests {
             (
                 "Minecraft 1.21.11".into(),
                 Some("Hosting a world".into()),
-                "Arctic Client".into(),
+                "Kia Client".into(),
             )
         );
         // With a server on the top line, version and loader stay on the

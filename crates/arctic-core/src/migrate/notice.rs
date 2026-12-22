@@ -9,7 +9,7 @@ use super::Launcher;
 pub const OTHER_MAX: usize = 60;
 
 impl Launcher {
-    /// A game client that competes with Arctic Client, as opposed to a launcher.
+    /// A game client that competes with Kia Client, as opposed to a launcher.
     pub fn is_client(self) -> bool {
         matches!(
             self,

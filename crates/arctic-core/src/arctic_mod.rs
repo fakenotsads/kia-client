@@ -156,7 +156,7 @@ fn bundled_pack() -> Option<&'static Pack> {
         .get_or_init(|| {
             let pack = Pack::unpack(PACK);
             if pack.is_none() && !PACK.is_empty() {
-                log::error!("the bundled Arctic Client is damaged");
+                log::error!("the bundled Kia Client is damaged");
             }
             pack
         })
@@ -228,9 +228,9 @@ fn dev_pack() -> Option<Pack> {
         let _ = DEV_PACK_ID.set(std::hash::Hasher::finish(&hasher));
     }
     match &pack {
-        Some(_) => log::info!("using the Arctic Client from {}", path.display()),
+        Some(_) => log::info!("using the Kia Client from {}", path.display()),
         None => log::warn!(
-            "{} is damaged; using the bundled Arctic Client",
+            "{} is damaged; using the bundled Kia Client",
             path.display()
         ),
     }
@@ -327,7 +327,7 @@ fn keep(dir: &Path, id: u64, build: &str, jar: &[u8]) {
     };
     if let Err(e) = write() {
         log::info!(
-            "couldn't keep the Arctic Client's jar in {}: {e}",
+            "couldn't keep the Kia Client's jar in {}: {e}",
             dir.display()
         );
     }
@@ -502,7 +502,7 @@ pub fn at_least(a: &str, b: &str) -> bool {
     nums(a) >= nums(b)
 }
 
-/// Fabric loader version for running the Arctic Client on `game`: the
+/// Fabric loader version for running the Kia Client on `game`: the
 /// newest stable build, remembered so launches also work offline.
 pub fn client_loader(dirs: &crate::storage::DataDirs, game: &str) -> Option<String> {
     crate::launch::fabric_refresh::client_loader(dirs, game)
@@ -519,7 +519,7 @@ pub fn jvm_flag() -> Option<String> {
 /// JVM flag making a truly mod-free Vanilla instance tell servers it's vanilla. Plain Vanilla
 /// instances run the real vanilla jar, so this only keeps the flag consistent for the client.
 ///
-/// Never set when anything is loaded: the built-in Arctic instance, the Arctic Client,
+/// Never set when anything is loaded: the built-in Arctic instance, the Kia Client,
 /// performance mods, shaders, extras or a loader. Those send the real loader brand
 /// (`fabric`, `quilt`, …) by leaving the flag out, so the brand matches the Fabric channels
 /// and mod translation keys servers can probe; claiming `vanilla` there reads as a mod hider.

@@ -7,7 +7,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 #[cfg(windows)]
-const WINDOWS_LAUNCHER_SHORTCUT: &str = "Arctic Launcher.lnk"; // i18n-ignore
+const WINDOWS_LAUNCHER_SHORTCUT: &str = "Kia Client.lnk"; // i18n-ignore
 #[cfg(all(unix, not(target_os = "macos")))]
 const LINUX_LAUNCHER_SHORTCUT: &str = "arctic-launcher.desktop";
 const LABEL_SUFFIX: &str = " - Arctic"; // i18n-ignore
@@ -103,7 +103,7 @@ fn write(exe: &Path, desktop: &Path) -> Result<PathBuf, String> {
 
 #[cfg(target_os = "macos")]
 fn write(exe: &Path, desktop: &Path) -> Result<PathBuf, String> {
-    // Inside "Arctic Launcher.app/Contents/MacOS/": link the .app itself.
+    // Inside "Kia Client.app/Contents/MacOS/": link the .app itself.
     let app = exe
         .ancestors()
         .find(|a| a.extension().is_some_and(|e| e == "app"))
@@ -121,7 +121,7 @@ fn write(exe: &Path, desktop: &Path) -> Result<PathBuf, String> {
     let file = desktop.join(LINUX_LAUNCHER_SHORTCUT);
     let quoted = desktop_exec_target(exe);
     let text = format!(
-        "[Desktop Entry]\nType=Application\nName=Arctic Launcher\nComment=A fast, lightweight Minecraft launcher\n\
+        "[Desktop Entry]\nType=Application\nName=Kia Client\nComment=A fast, lightweight Minecraft launcher\n\
          Exec={quoted}\nTerminal=false\nCategories=Game;\n"
     );
     write_executable(&file, &text).map_err(|e| e.to_string())?;

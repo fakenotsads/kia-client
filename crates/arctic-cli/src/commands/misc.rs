@@ -17,7 +17,7 @@ const LAUNCHER_EXE_ENV: &str = "ARCTIC_LAUNCHER_EXE";
 /// Names the GUI is shipped/installed under, next to `arctic.exe`.
 const LAUNCHER_EXE_NAMES: [&str; 3] = [
     "arctic-launcher.exe",
-    "Arctic Launcher.exe",
+    "Kia Client.exe",
     "arctic-launcher",
 ];
 
@@ -79,7 +79,7 @@ pub fn update_check(ctx: &Ctx, beta: bool) -> Result<i32> {
             },
         ),
         None => ctx.out.emit(json!({"current": APP_VERSION, "latest": null}), || {
-            format!("Arctic Launcher {APP_VERSION} is up to date")
+            format!("Kia Client {APP_VERSION} is up to date")
         }),
     }
     Ok(0)
@@ -108,7 +108,7 @@ pub fn open(ctx: &Ctx, args: &OpenArgs) -> Result<i32> {
     let child = cmd.spawn().map_err(|e| Error::io(&exe, e))?;
     ctx.out
         .emit(json!({"event": "opened", "pid": child.id()}), || {
-            "Opened Arctic Launcher".into()
+            "Opened Kia Client".into()
         });
     Ok(0)
 }

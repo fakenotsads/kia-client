@@ -1,15 +1,14 @@
 // Dependency-free app icon rasterizer. Shared by the app (window icon) and
 // `build.rs` (the .exe icon) via `include!`, so it must not use crates.
 //
-// The Arctic mark: six bold kite-shaped arms with notched tips and small
-// side barbs around a hexagon core, shaded white at the center to ice blue
-// at the tips, on a transparent background. Bold enough to stay crisp at
-// 16px.
+// The Kia mark: a bold geometric "K" (vertical stem with two diagonal arms),
+// shaded mint at the center to blue at the edges, on a transparent
+// background. Bold enough to stay crisp at 16px.
 
 use std::f32::consts::{PI, TAU};
 
-const INNER: [f32; 3] = [196.0, 234.0, 254.0];
-const OUTER: [f32; 3] = [14.0, 165.0, 233.0];
+const INNER: [f32; 3] = [167.0, 243.0, 208.0];
+const OUTER: [f32; 3] = [37.0, 99.0, 235.0];
 /// Supersampling grid per axis (SS × SS samples per pixel).
 const SS: u32 = 4;
 
@@ -63,20 +62,11 @@ pub fn app_icon_rgba(size: u32) -> Vec<u8> {
 
 /// Whether point (u, v) (center-relative, icon units) is inside the mark.
 fn inside_mark(u: f32, v: f32) -> bool {
-    if inside_hexagon(u, v, CORE_RADIUS) {
-        return true;
-    }
-    (0..6).any(|k| {
-        // Rotate the point into arm k's frame (arm k points at k * 60°).
-        let a = -(k as f32) * TAU / 6.0;
-        let (s, c) = a.sin_cos();
-        let (lu, lv) = (u * c - v * s, u * s + v * c);
-        let blade = point_in_polygon(lu, lv, &KITE) && !point_in_polygon(lu, lv, &NOTCH);
-        let barb = BARBS
-            .iter()
-            .any(|&(x0, y0, x1, y1)| dist_to_segment(lu, lv, x0, y0, x1, y1) <= BARB_WIDTH / 2.0);
-        blade || barb
-    })
+    // Bold "K": stem plus upper and lower diagonal arms, round caps.
+    const W: f32 = 0.075; // half stroke width
+    dist_to_segment(u, v, -0.22, -0.38, -0.22, 0.38) <= W
+        || dist_to_segment(u, v, 0.26, -0.38, -0.14, 0.02) <= W
+        || dist_to_segment(u, v, -0.10, -0.02, 0.28, 0.38) <= W
 }
 
 fn inside_hexagon(u: f32, v: f32, r: f32) -> bool {

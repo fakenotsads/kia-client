@@ -3259,7 +3259,7 @@ pub(crate) fn runtime_native_error(line: &str) -> Option<regex::Match<'_>> {
     static LIBRARY: OnceLock<Regex> = OnceLock::new();
     let library = LIBRARY.get_or_init(|| {
         Regex::new(&format!(
-            r"(?i)(?P<runtime>[/\\]runtimes[/\\](?:{COMPONENT}|\.named[/\\]{COMPONENT}[/\\]Arctic Client))[/\\]{}",
+            r"(?i)(?P<runtime>[/\\]runtimes[/\\](?:{COMPONENT}|\.named[/\\]{COMPONENT}[/\\]Kia Client))[/\\]{}",
             r#"(?:jre\.bundle[/\\]Contents[/\\]Home[/\\])?(?:jre[/\\])?(?:bin|lib)[/\\](?:[\w-]+[/\\])*[\w.-]+\.(?:dll|dylib|so(?:\.\d+)*)(?:$|[:\s)'"])"#,
         )).unwrap()
     });
@@ -3419,7 +3419,7 @@ fn lwjgl_no_display_modes_diagnosis(text: &str) -> Option<(Diagnosis, String)> {
             "Arctic's check before the game started found: {probe}. "
         ));
     }
-    detail.push_str("This usually means xrandr does not work in this setup, which is most common with the Flatpak version or on Wayland (XWayland). Check that `xrandr -q` lists your screen (in Flatpak: `flatpak run --command=xrandr com.arcticlauncher.ArcticLauncher -q`), try an X11 session instead of Wayland, and make sure the Flatpak keeps its X11 permission (`--socket=x11`, not `--nosocket=x11`). Versions 1.13 and newer don't use xrandr.");
+    detail.push_str("This usually means xrandr does not work in this setup, which is most common with the Flatpak version or on Wayland (XWayland). Check that `xrandr -q` lists your screen (in Flatpak: `flatpak run --command=xrandr com.arcticlauncher.KiaClient -q`), try an X11 session instead of Wayland, and make sure the Flatpak keeps its X11 permission (`--socket=x11`, not `--nosocket=x11`). Versions 1.13 and newer don't use xrandr.");
     Some((
         Diagnosis::new(
             "Minecraft could not get display modes from the display server",
@@ -7064,7 +7064,7 @@ mod tests {
     #[test]
     fn direct_arctic_and_polarium_hang_frames_are_our_bug() {
         for (package, name) in [
-            ("com.arcticlauncher.client", "Arctic Client"),
+            ("com.arcticlauncher.client", "Kia Client"),
             ("com.arcticlauncher.polarium", "Polarium"),
             ("example.unknown.client", "example.unknown.client"),
         ] {
@@ -7478,7 +7478,7 @@ java.lang.UnsatisfiedLinkError: Failed to locate library: shaderc.dll\n\
                 .log
                 .contains("source JAVA_RUNTIME_VERSION=25.0.2+10-LTS")
         );
-        assert!(report.log.contains("Arctic Client.exe"));
+        assert!(report.log.contains("Kia Client.exe"));
         let section = report.log.split("---- Java runtime ----").nth(1).unwrap();
         assert!(!section.lines().take(3).any(|l| l.contains("secret")));
     }
@@ -9514,7 +9514,7 @@ USERNAME=someone
 
     #[test]
     fn damaged_vanilla_jar_remap_failure_requests_repair() {
-        let log = "java.lang.RuntimeException: error remapping game jars [C:\\Users\\p\\AppData\\Local\\ArcticLauncher\\shared\\versions\\1.21.11\\1.21.11.jar]\nCaused by: java.io.IOException: invalid manifest format (line 35012)\n\tat java.base/java.util.jar.Manifest.read(Manifest.java:1)\n\tat net.fabricmc.loader.impl.lib.tinyremapper.MetaInfFixer.transform(MetaInfFixer.java:1)\nIncomplete remapped file found!\nFabric is preparing JARs on first launch\n";
+        let log = "java.lang.RuntimeException: error remapping game jars [C:\\Users\\p\\AppData\\Local\\KiaClient\\shared\\versions\\1.21.11\\1.21.11.jar]\nCaused by: java.io.IOException: invalid manifest format (line 35012)\n\tat java.base/java.util.jar.Manifest.read(Manifest.java:1)\n\tat net.fabricmc.loader.impl.lib.tinyremapper.MetaInfFixer.transform(MetaInfFixer.java:1)\nIncomplete remapped file found!\nFabric is preparing JARs on first launch\n";
         let diagnosis = diagnose(log).unwrap();
         assert_eq!(diagnosis.title, "A game file was damaged");
         assert!(diagnosis.repair);
@@ -9832,7 +9832,7 @@ Caused by: java.lang.NoClassDefFoundError: net/fabricmc/fabric/api/client/event/
     at dev.tr7zw.entityculling.EntityCullingMod.initModloader(EntityCullingMod.java:23)
 Caused by: java.lang.ClassNotFoundException: net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents";
         let log = format!(
-            r#"launching Minecraft --gameDir "C:\Arctic Launcher\profiles\default\instances\vanilla\minecraft"
+            r#"launching Minecraft --gameDir "C:\Kia Client\profiles\default\instances\vanilla\minecraft"
 [main/INFO]: Loading Minecraft 1.16 with Fabric Loader 0.20.1
 [main/INFO]: Loading 8 mods:
     - entityculling 1.5.2
@@ -10777,7 +10777,7 @@ Stacktrace:
         }
     }
 
-    /// A real run: Forge 1.8.9 (11.15.1.2318) with OptiFine HD U M5 and the Arctic Client, whose
+    /// A real run: Forge 1.8.9 (11.15.1.2318) with OptiFine HD U M5 and the Kia Client, whose
     /// 1.7 item position mixin hooked a Forge call that OptiFine's RenderItem doesn't make.
     const FORGE_ARCTIC_MIXIN: &str =
         include_str!("../tests/fixtures/crash-forge189-optifine-arctic-mixin.log");
@@ -10989,7 +10989,7 @@ Stacktrace:
     fn report_323_names_the_arctic_redirect_clash() {
         for text in [REPORT_323.to_owned(), REPORT_323.replace('\n', "\r\n")] {
             let (d, matched) = diagnose_match(&text, None).unwrap();
-            assert_eq!(d.title, "Arctic Client conflict with mod_id");
+            assert_eq!(d.title, "Kia Client conflict with mod_id");
             assert_eq!(d.mods, ["mod_id", "arctic"]);
             assert!(d.detail.contains("renderSpace"));
             assert!(d.detail.contains("arctic$backdrop"));
@@ -11037,7 +11037,7 @@ Stacktrace:
         // Without an explicit failure owner, the generic config rule matches first.
         let text = REPORT_323.replace(" from mod mod_id failed", " failed");
         let (d, matched) = diagnose_match(&text, None).unwrap();
-        assert_eq!(d.title, "Arctic Client conflict with mod_id");
+        assert_eq!(d.title, "Kia Client conflict with mod_id");
         assert!(matched.contains("InjectionError"));
         assert!(!matched.contains("could not be read"));
         let warning = REPORT_323.lines().next().unwrap();
@@ -11118,8 +11118,8 @@ Stacktrace:
     #[test]
     fn crash_1109_arctic_replay_frames_beat_an_unrelated_earlier_mixin_error() {
         let d = diagnose(CRASH_1109).unwrap();
-        assert_eq!(d.title, "Arctic Client crashed the game", "{d:?}");
-        assert_eq!(d.mods, ["Arctic Client"], "{d:?}");
+        assert_eq!(d.title, "Kia Client crashed the game", "{d:?}");
+        assert_eq!(d.mods, ["Kia Client"], "{d:?}");
         assert!(d.detail.contains("part of Arctic"), "{d:?}");
         // Without the stack, the earlier mixin error is all there is to go on.
         let log_only = CRASH_1109.split_once("---- crash report ----").unwrap().0;
@@ -11156,7 +11156,7 @@ Stacktrace:
         );
         assert_ne!(
             diagnose(&oom).unwrap().title,
-            "Arctic Client crashed the game"
+            "Kia Client crashed the game"
         );
         // With nothing else logged, it is the memory diagnosis.
         let only_oom = "java.lang.OutOfMemoryError: Java heap space\n\tat com.arcticlauncher.mod.NameTagDecor.render(NameTagDecor.java:40)\n";
@@ -11169,7 +11169,7 @@ Stacktrace:
             "java.lang.NoSuchMethodError: 'void net.minecraft.class_1.foo()'",
         );
         let d = diagnose(&linkage).unwrap();
-        assert_ne!(d.title, "Arctic Client crashed the game", "{d:?}");
+        assert_ne!(d.title, "Kia Client crashed the game", "{d:?}");
     }
 
     #[test]

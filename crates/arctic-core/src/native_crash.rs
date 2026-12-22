@@ -43,7 +43,7 @@ struct Fault {
 
 #[cfg(any(windows, test))]
 fn java_exe(name: &str) -> bool {
-    ["javaw.exe", "java.exe", "Arctic Client.exe"]
+    ["javaw.exe", "java.exe", "Kia Client.exe"]
         .iter()
         .any(|exe| exe.eq_ignore_ascii_case(name))
 }
@@ -286,8 +286,8 @@ mod tests {
     }
     #[test]
     fn application_error_1000() {
-        let text = "Event[0]:\n  Event ID: 1000\n  Description:\nFaulting application name: Arctic Client.exe, version: 21.0.1.0, time stamp: 0x123\nFaulting module name: C:\\Users\\Alice\\nvoglv64.dll, version: 32.0.15.8266, time stamp: 0x456\nException code: 0xc0000409\nFault offset: 0x0000000000123456\nFaulting process id: 0x1234\nFaulting application path: C:\\Users\\Alice\\Arctic Client.exe";
-        let f = parse(text, 0x1234, "Arctic Client.exe").unwrap();
+        let text = "Event[0]:\n  Event ID: 1000\n  Description:\nFaulting application name: Kia Client.exe, version: 21.0.1.0, time stamp: 0x123\nFaulting module name: C:\\Users\\Alice\\nvoglv64.dll, version: 32.0.15.8266, time stamp: 0x456\nException code: 0xc0000409\nFault offset: 0x0000000000123456\nFaulting process id: 0x1234\nFaulting application path: C:\\Users\\Alice\\Kia Client.exe";
+        let f = parse(text, 0x1234, "Kia Client.exe").unwrap();
         assert_eq!(
             f,
             Fault {
@@ -297,28 +297,28 @@ mod tests {
                 offset: "0x0000000000123456".into()
             }
         );
-        assert!(parse(text, 99, "Arctic Client.exe").is_none());
+        assert!(parse(text, 99, "Kia Client.exe").is_none());
         let other = text.replace("0x1234", "0x9999");
         assert_eq!(
-            parse(&format!("{other}\n{text}"), 0x1234, "Arctic Client.exe"),
+            parse(&format!("{other}\n{text}"), 0x1234, "Kia Client.exe"),
             Some(f)
         );
         assert!(
             parse(
-                &text.replace("Arctic Client.exe", "other.exe"),
+                &text.replace("Kia Client.exe", "other.exe"),
                 0x1234,
-                "Arctic Client.exe"
+                "Kia Client.exe"
             )
             .is_none()
         );
         assert!(parse("unavailable", 0x1234, "").is_none());
     }
 
-    const AMD: &str = "Event[3]:\n  Log Name: Application\n  Event ID: 1000\n  Description:\nFaulting application name: Arctic Client.exe, version: 21.0.8.0, time stamp: 0x6a1\nFaulting module name: C:\\Windows\\System32\\DriverStore\\FileRepository\\u0384.inf_amd64\\B384\\atio6axx.dll, version: 31.0.12031.1004, time stamp: 0x640f\nException code: 0xc0000005\nFault offset: 0x00000000009f1e2a\nFaulting process id: 0x1c8c\nFaulting application path: C:\\Users\\Burak\\AppData\\Arctic Client.exe\n";
+    const AMD: &str = "Event[3]:\n  Log Name: Application\n  Event ID: 1000\n  Description:\nFaulting application name: Kia Client.exe, version: 21.0.8.0, time stamp: 0x6a1\nFaulting module name: C:\\Windows\\System32\\DriverStore\\FileRepository\\u0384.inf_amd64\\B384\\atio6axx.dll, version: 31.0.12031.1004, time stamp: 0x640f\nException code: 0xc0000005\nFault offset: 0x00000000009f1e2a\nFaulting process id: 0x1c8c\nFaulting application path: C:\\Users\\Burak\\AppData\\Kia Client.exe\n";
 
     #[test]
     fn event_1000_for_a_gpu_driver_module_strips_paths() {
-        let f = parse(AMD, 0x1c8c, "Arctic Client.exe").unwrap();
+        let f = parse(AMD, 0x1c8c, "Kia Client.exe").unwrap();
         assert_eq!(f.module, "atio6axx.dll");
         assert_eq!(f.version, "31.0.12031.1004");
         assert_eq!(f.exception, "0xc0000005");
@@ -329,9 +329,9 @@ mod tests {
 
     #[test]
     fn event_1000_rejects_pid_and_executable_mismatches() {
-        assert!(parse(AMD, 0x1c8d, "Arctic Client.exe").is_none());
-        let other = AMD.replace("Arctic Client.exe, version", "notepad.exe, version");
-        assert!(parse(&other, 0x1c8c, "Arctic Client.exe").is_none());
+        assert!(parse(AMD, 0x1c8d, "Kia Client.exe").is_none());
+        let other = AMD.replace("Kia Client.exe, version", "notepad.exe, version");
+        assert!(parse(&other, 0x1c8c, "Kia Client.exe").is_none());
         // The launched executable's own name is accepted even if it is not a Java name.
         assert!(parse(&other, 0x1c8c, r"C:\Games\notepad.exe").is_some());
     }
@@ -339,7 +339,7 @@ mod tests {
     #[test]
     fn event_1000_without_a_process_id_is_never_matched() {
         let pidless = AMD.replace("Faulting process id: 0x1c8c\n", "");
-        assert!(parse(&pidless, 1, "Arctic Client.exe").is_none());
+        assert!(parse(&pidless, 1, "Kia Client.exe").is_none());
         assert!(parse(&pidless, 0x1c8c, "").is_none());
         // A mismatching id is skipped, and a later event with the right id still matches.
         let mixed = format!("{}{AMD}", AMD.replace("0x1c8c", "0x9"));

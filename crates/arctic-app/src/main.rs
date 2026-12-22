@@ -176,7 +176,7 @@ fn main() {
     let viewport = egui::ViewportBuilder::default()
         .with_visible(!startup.hidden)
         .with_title(arctic_core::APP_NAME)
-        .with_app_id("com.arcticlauncher.ArcticLauncher")
+        .with_app_id("com.kiaclient.KiaClient")
         .with_icon(Arc::new(icon))
         .with_inner_size(DEFAULT_WINDOW)
         .with_min_inner_size(MIN_WINDOW);
@@ -275,7 +275,7 @@ fn report_startup_failure(error: &str) {
             MessageBoxW(
                 std::ptr::null_mut(),
                 wide(&text).as_ptr(),
-                wide("Arctic Launcher").as_ptr(),
+                wide("Kia Client").as_ptr(),
                 MB_OK | MB_ICONERROR,
             );
         }

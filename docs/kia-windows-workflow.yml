@@ -1,0 +1,52 @@
+name: Kia Client Windows build
+
+# Builds the Windows .exe on a GitHub-hosted Windows runner.
+# Run it by hand (Actions tab) or on every push to the kia-client branch.
+# The artifact contains kia-client.exe (launcher) and kia.exe (CLI).
+# Microsoft sign-in needs the KIA_MSA_CLIENT_ID secret (Azure app client ID
+# approved by Mojang; see docs/microsoft-auth.md). Without it the build still
+# succeeds, but sign-in will not work.
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [kia-client, main]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Rust (stable, MSVC)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build Kia Client (Microsoft accounts only, no offline mode)
+        env:
+          ARCTIC_MSA_CLIENT_ID: ${{ secrets.KIA_MSA_CLIENT_ID }}
+        run: cargo build --release --locked -p arctic-app -p arctic-cli --no-default-features --target x86_64-pc-windows-msvc
+
+      - name: Stage artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/x86_64-pc-windows-msvc/release/kia-client.exe dist/kia-client-windows-x64.exe
+          Copy-Item target/x86_64-pc-windows-msvc/release/kia.exe dist/kia-windows-x64.exe
+          Copy-Item LICENSE dist/LICENSE
+          Copy-Item THIRD_PARTY_NOTICES dist/THIRD_PARTY_NOTICES
+          Copy-Item README-KIA.md dist/README.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kia-client-windows-x64
+          path: dist/*

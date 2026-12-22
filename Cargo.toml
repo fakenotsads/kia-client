@@ -3,12 +3,12 @@ resolver = "3"
 members = ["crates/arctic-core", "crates/arctic-panorama", "crates/arctic-ping", "crates/arctic-voice", "crates/arctic-app", "crates/arctic-cli", "crates/arctic-share", "crates/arctic-mesh"]
 
 [workspace.package]
-version = "0.7.5-beta.1"
+version = "0.1.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
-repository = "https://github.com/brksfrb/arctic-launcher"
-homepage = "https://arcticlauncher.com"
-authors = ["Arctic Launcher contributors"]
+repository = "https://github.com/fakenotsads/kia-client"
+homepage = "https://github.com/fakenotsads/kia-client"
+authors = ["Kia Client contributors", "Arctic Launcher contributors (upstream)"]
 
 # Dependencies (zip, inflate, JSON) optimized even in dev builds: reading
 # thousands of mod jars when importing is otherwise very slow.

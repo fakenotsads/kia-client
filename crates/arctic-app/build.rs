@@ -40,8 +40,8 @@ fn main() {
     }
     let mut res = winresource::WindowsResource::new();
     res.set_icon(&ico.to_string_lossy());
-    res.set("ProductName", "Arctic Launcher");
-    res.set("FileDescription", "Arctic Launcher");
+    res.set("ProductName", "Kia Client");
+    res.set("FileDescription", "Kia Client");
     res.set("LegalCopyright", "GPL-3.0-or-later");
     // A missing or broken resource compiler used to only warn, which silently
     // shipped icon-less exes. Fail the build instead; ARCTIC_ALLOW_NO_ICON=1

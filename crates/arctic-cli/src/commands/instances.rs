@@ -148,7 +148,7 @@ fn show(ctx: &Ctx, i: &Instance) {
                 format!(
                     "  loader         {} {}",
                     if i.is_default() {
-                        "Arctic Client (Fabric)"
+                        "Kia Client (Fabric)"
                     } else {
                         i.loader.label()
                     },
@@ -244,12 +244,12 @@ fn edit(ctx: &Ctx, args: &InstanceEditArgs) -> Result<()> {
     if let Some(on) = args.arctic_client {
         if i.is_default() {
             return Err(Error::Other(
-                "the Arctic instance always plays with the Arctic Client".into(),
+                "the Arctic instance always plays with the Kia Client".into(),
             ));
         }
         if !i.has_arctic_switch() {
             return Err(Error::Other(
-                "Vanilla instances stay vanilla: make a Fabric instance to play with the Arctic Client"
+                "Vanilla instances stay vanilla: make a Fabric instance to play with the Kia Client"
                     .into(),
             ));
         }

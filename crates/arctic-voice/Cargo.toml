@@ -1,6 +1,6 @@
 [package]
 name = "arctic-voice"
-description = "Arctic Launcher proximity voice chat: capture, Opus, spatial mixing."
+description = "Kia Client proximity voice chat: capture, Opus, spatial mixing."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

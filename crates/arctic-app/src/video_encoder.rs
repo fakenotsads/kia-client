@@ -1,5 +1,5 @@
 //! Replay videos without FFmpeg: on Windows the game pipes raw frames into
-//! `Arctic Launcher.exe --encode-video`, which turns them into an MP4 with
+//! `Kia Client.exe --encode-video`, which turns them into an MP4 with
 //! Windows' own H.264 encoder (the graphics card's when it has one). Nothing
 //! is downloaded.
 //!

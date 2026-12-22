@@ -1,4 +1,4 @@
-//! Title-screen panoramas captured in game (the Arctic Client's "Capture panorama" key): every
+//! Title-screen panoramas captured in game (the Kia Client's "Capture panorama" key): every
 //! instance's `screenshots/panoramas/<timestamp>/panorama_0..5.png`, newest first.
 
 use std::path::{Path, PathBuf};
@@ -7,7 +7,7 @@ use std::time::SystemTime;
 use crate::instances;
 use crate::storage::DataDirs;
 
-/// Where the Arctic Client saves captures, under the game folder (its `PanoramaCapture.ROOT`).
+/// Where the Kia Client saves captures, under the game folder (its `PanoramaCapture.ROOT`).
 pub const ROOT: &str = "screenshots/panoramas";
 /// Face files: `panorama_0.png` (front) .. `panorama_5.png` (down), as vanilla.
 pub const FACES: usize = 6;

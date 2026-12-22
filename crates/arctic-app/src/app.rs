@@ -213,7 +213,7 @@ pub struct ArcticApp {
     pub(crate) remove_confirm: Option<String>,
     /// Instance whose performance mods are about to be turned off (asks first).
     pub(crate) performance_off_confirm: Option<String>,
-    /// Instance whose Arctic Client (or Arctic mod) is about to be turned off (asks first).
+    /// Instance whose Kia Client (or Arctic mod) is about to be turned off (asks first).
     pub(crate) client_off_confirm: Option<String>,
     pub(crate) reports: crate::ui::suggest::Reports,
     pub(crate) suggestion_sending: std::collections::HashSet<std::path::PathBuf>,
@@ -807,7 +807,7 @@ impl ArcticApp {
     }
 
     /// The Join button of a server. A running game is brought to the front and told to connect (the
-    /// Arctic Client listens for that); without a running game, the player is asked (once, if they
+    /// Kia Client listens for that); without a running game, the player is asked (once, if they
     /// like) before Minecraft starts. Returns false while that question is up.
     pub(crate) fn join_server(&mut self, address: &str) -> bool {
         use crate::toasts::Kind;
@@ -834,7 +834,7 @@ impl ArcticApp {
                         address.to_owned(),
                     );
                 } else {
-                    // No Arctic Client in that game: nothing can tell it to switch servers.
+                    // No Kia Client in that game: nothing can tell it to switch servers.
                     let copied = arboard::Clipboard::new()
                         .and_then(|mut c| c.set_text(address.to_owned()))
                         .is_ok();

@@ -103,14 +103,14 @@ pub fn logo(ui: &mut Ui, p: &Palette) {
     painter.text(
         center + vec2(30.0, -9.0),
         Align2::LEFT_CENTER,
-        "Arctic",
+        "Kia",
         FontId::proportional(26.0),
         p.text,
     );
     painter.text(
         center + vec2(31.0, 15.0),
         Align2::LEFT_CENTER,
-        "LAUNCHER",
+        "CLIENT",
         FontId::proportional(11.0),
         p.muted,
     );

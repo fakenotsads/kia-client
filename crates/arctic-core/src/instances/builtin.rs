@@ -1,12 +1,12 @@
 //! The built-in Arctic instance, and moving older data over to it.
 //!
 //! Every profile has exactly one built-in instance, marked `"builtin": true` in its
-//! `instance.json`: "Arctic", which always runs the Arctic Client (and Polarium, with the
+//! `instance.json`: "Arctic", which always runs the Kia Client (and Polarium, with the
 //! Performance mods) on Fabric and follows the version picked on the Play tab. It can't be
 //! removed or copied.
 //!
 //! Launchers before it had a built-in default in `instances/vanilla`, named "Vanilla", whose
-//! "Arctic Client" switch (on unless the player turned it off) quietly ran it on Fabric with the
+//! "Kia Client" switch (on unless the player turned it off) quietly ran it on Fabric with the
 //! client. [`ensure_default`] moves a profile over once, in place, without touching game files:
 //!
 //! - old default with the client on: it *is* the Arctic instance now (same folder and id, so its
@@ -40,7 +40,7 @@ const BACKUP_FILE: &str = "instance.pre-arctic.json";
 pub enum BuiltinMigration {
     /// No built-in instance (and no old default): a new Arctic instance was made.
     Created { id: String },
-    /// The old default had the Arctic Client on and is the Arctic instance now.
+    /// The old default had the Kia Client on and is the Arctic instance now.
     Converted { id: String, renamed: bool },
     /// The old default was pure vanilla: it stays a Vanilla instance (`vanilla`) and a new
     /// Arctic instance (`id`) was added.
@@ -168,7 +168,7 @@ fn find_builtin(dirs: &DataDirs) -> Result<Option<Instance>> {
     Ok(None)
 }
 
-/// Case 1: the old default ran the Arctic Client, so it becomes the Arctic instance in place.
+/// Case 1: the old default ran the Kia Client, so it becomes the Arctic instance in place.
 fn convert(dirs: &DataDirs, old: Instance) -> Result<(Instance, BuiltinMigration)> {
     backup(dirs, LEGACY_DEFAULT_ID);
     // A name the player chose stays.
@@ -187,7 +187,7 @@ fn convert(dirs: &DataDirs, old: Instance) -> Result<(Instance, BuiltinMigration
     checkpoint("convert")?;
     arctic.save(dirs)?;
     log::info!(
-        "instances: the default instance ({LEGACY_DEFAULT_ID}, \"{}\") had the Arctic Client on and is the Arctic instance now{}",
+        "instances: the default instance ({LEGACY_DEFAULT_ID}, \"{}\") had the Kia Client on and is the Arctic instance now{}",
         arctic.name,
         if renamed {
             ", renamed from \"Vanilla\""
@@ -238,7 +238,7 @@ fn keep_vanilla_and_add(dirs: &DataDirs, old: Instance) -> Result<(Instance, Bui
         checkpoint("pin")?;
         pinned.save(dirs)?;
         log::info!(
-            "instances: the default instance had the Arctic Client off; kept as the Vanilla instance \"{}\" on {}",
+            "instances: the default instance had the Kia Client off; kept as the Vanilla instance \"{}\" on {}",
             pinned.name,
             pinned
                 .version

@@ -635,7 +635,7 @@ impl AccountSession<'_> {
 fn device_name() -> String {
     std::env::var("COMPUTERNAME")
         .or_else(|_| std::env::var("HOSTNAME"))
-        .unwrap_or_else(|_| "Arctic Launcher".into())
+        .unwrap_or_else(|_| "Kia Client".into())
 }
 
 fn device_id(dirs: &DataDirs) -> io::Result<uuid::Uuid> {

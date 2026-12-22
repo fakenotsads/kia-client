@@ -48,7 +48,7 @@ impl MsaConfig {
             dirs.msa_config_file().display()
         );
         Err(Error::NotConfigured(
-            "Microsoft sign-in isn't available in this build of Arctic Launcher.".into(),
+            "Microsoft sign-in isn't available in this build of Kia Client.".into(),
         ))
     }
 }

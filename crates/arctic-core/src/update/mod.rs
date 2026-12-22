@@ -33,8 +33,8 @@ pub mod notes;
 
 pub use notes::ReleaseNotes;
 
-pub const GITHUB_REPO: &str = "brksfrb/arctic-launcher";
-/// Personal test builds flip this to true: such an exe carries an unreleased Arctic Client pack,
+pub const GITHUB_REPO: &str = "fakenotsads/kia-client";
+/// Personal test builds flip this to true: such an exe carries an unreleased Kia Client pack,
 /// so it never offers or installs a public release over itself. Must stay false on release branches.
 /// Every update path (start-up check, background auto-install, manual check) goes through [`check`].
 const PERSONAL_BUILD: bool = false;
@@ -59,7 +59,7 @@ pub fn managed_by_flatpak() -> bool {
 /// Release asset of the launcher for this platform.
 #[cfg(windows)]
 pub const PLATFORM_ASSET: &str = "arctic-launcher-windows-x64.exe";
-/// macOS: the launcher program inside `Arctic Launcher.app` (Apple Silicon
+/// macOS: the launcher program inside `Kia Client.app` (Apple Silicon
 /// and Intel in one), which an update replaces.
 #[cfg(target_os = "macos")]
 pub const PLATFORM_ASSET: &str = "arctic-launcher-macos";
@@ -449,7 +449,7 @@ pub fn download_and_apply(dirs: &DataDirs, info: &UpdateInfo, progress: Progress
     let target = InstallTarget::detect();
     if target == InstallTarget::Flatpak {
         return Err(Error::Other(
-            "Update Arctic Launcher through your Linux software manager.".into(),
+            "Update Kia Client through your Linux software manager.".into(),
         ));
     }
     if let InstallTarget::AppImage(appimage) = &target {

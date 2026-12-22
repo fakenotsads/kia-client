@@ -20,7 +20,7 @@ pub struct CreateForm {
     pub loader_version: Option<String>,
     /// Keeps its own settings instead of sharing the other instances'.
     pub own_settings: bool,
-    /// Without the Arctic Client (or the Arctic mod): pure vanilla or just the other mods.
+    /// Without the Kia Client (or the Arctic mod): pure vanilla or just the other mods.
     pub arctic_off: bool,
 }
 

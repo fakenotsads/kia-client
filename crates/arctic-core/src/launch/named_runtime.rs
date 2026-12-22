@@ -11,8 +11,8 @@ use crate::java::{
     ensure_directory, file_metadata, is_link, is_runtime_control_file, require_directory,
 };
 
-pub(super) const FOLDER: &str = "Arctic Client";
-const EXE: &str = "Arctic Client.exe";
+pub(super) const FOLDER: &str = "Kia Client";
+const EXE: &str = "Kia Client.exe";
 const STAGING: &str = ".staging-";
 
 /// Keep the existing copy until a complete replacement has been staged. The caller holds the

@@ -51,7 +51,7 @@ pub struct InstancePack {
     pub max_memory_mb: Option<u32>,
     #[serde(default)]
     pub mods: Vec<SharedMod>,
-    /// Arctic Client settings; profiles only.
+    /// Kia Client settings; profiles only.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub client: Option<serde_json::Value>,
 }
@@ -262,7 +262,7 @@ impl InstancePack {
 }
 
 impl InstancePack {
-    /// The loader the copy gets. A Vanilla share with the Arctic Client on (an Arctic instance,
+    /// The loader the copy gets. A Vanilla share with the Kia Client on (an Arctic instance,
     /// or a Vanilla one from before Vanilla stayed vanilla) ran on Fabric: it becomes a Fabric
     /// instance with the client, as Vanilla instances can't have it.
     fn loader_here(&self, dirs: &DataDirs, game: &str) -> Loader {
@@ -277,7 +277,7 @@ impl InstancePack {
     }
 }
 
-/// A Fabric Loader older than the Arctic Client needs gets the one it needs.
+/// A Fabric Loader older than the Kia Client needs gets the one it needs.
 /// Preserve Quilt: launch checks its jar's Fabric compatibility and skips the client if needed.
 fn arctic_ready(dirs: &DataDirs, loader: &Loader, game: &str) -> Loader {
     match loader {

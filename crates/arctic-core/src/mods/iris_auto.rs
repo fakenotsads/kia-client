@@ -88,7 +88,7 @@ pub fn wanted_by_switch(instance: &Instance, game_version: &str, game_dir: &Path
 /// packs in `game_dir`.
 ///
 /// Not for plain Vanilla (it stays vanilla), nor for the Arctic instance or a Vanilla one that
-/// would run without Fabric ("pure vanilla": no Arctic Client for the version, Performance
+/// would run without Fabric ("pure vanilla": no Kia Client for the version, Performance
 /// off), nor where Iris has no build, nor when the loader is there. For Fabric-like loaders
 /// the answer is "switch the instance's shaders on" (the Performance sync installs Iris with
 /// the Sodium it needs); Forge and NeoForge get the loader installed straight away.
@@ -242,7 +242,7 @@ mod tests {
 
     #[test]
     fn pure_vanilla_stays_without_fabric() {
-        // The built-in instance on a version the Arctic Client has no build for, with
+        // The built-in instance on a version the Kia Client has no build for, with
         // Performance off: it runs without Fabric, and packs don't start Fabric up.
         let game = game_with_pack("zip");
         let version = "99.9";
